@@ -36,6 +36,18 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    testOptions {
+        unitTests {
+            // Robolectric necesita los recursos de Android para levantar los ViewModel en los tests
+            isIncludeAndroidResources = true
+            all { test ->
+                test.testLogging {
+                    events("passed", "failed")
+                    exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                }
+            }
+        }
+    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -72,4 +84,7 @@ dependencies {
 
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
+    // Tests de ViewModel y Room sin emulador (desafíos de estudio/retos.sh)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

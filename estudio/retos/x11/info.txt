@@ -1,0 +1,7 @@
+titulo=Total de unidades del carrito
+nivel=Básico
+archivos=viewmodel/CarritoViewModel.kt
+---
+Agrega al CarritoViewModel la función
+`calcularUnidades(lista: List<CarritoItemEntity>): Int`, que devuelva cuántas
+unidades hay en total (sumando las cantidades), parecida a `calcularSubtotal`.

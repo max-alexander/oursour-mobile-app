@@ -3,3 +3,6 @@
 *.iml
 .env
 target/
+
+# Tests que copia estudio/retos.sh mientras haces un desafío
+mobile/app/src/test/java/cl/oursour/mobile/retos/

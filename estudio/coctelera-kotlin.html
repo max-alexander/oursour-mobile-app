@@ -546,9 +546,12 @@ const DONDE = [
     e: "ApiClient usa BuildConfig.API_BASE_URL (10.0.2.2:8080 en debug). Aún no se usa: la pauta pide no conectar en esta prueba." }
 ];
 
+// Desafíos que también se pueden hacer en Android Studio con estudio/retos.sh
+const EN_STUDIO = ["x1", "x8", "x10", "x11", "x12"];
+
 const RETOS = [
   { id: "x1", nivel: "Básico", tema: "Estado y ViewModel", titulo: "Checkbox 'Recordarme' en el login", archivo: "LoginViewModel.kt + LoginScreen.kt",
-    enunciado: "Agrega al LoginViewModel un estado Boolean recordarme que parta en false, con su función para cambiarlo. Luego, en LoginScreen, agrega debajo de la contraseña un Checkbox con el texto 'Recordarme' conectado a ese estado.",
+    enunciado: "Agrega al LoginViewModel un estado Boolean recordarme que parta en false, con la función cambiarRecordarme(valor: Boolean) para cambiarlo. Luego, en LoginScreen, agrega debajo de la contraseña un Checkbox con el texto 'Recordarme' conectado a ese estado.",
     codigo: `// LoginViewModel.kt
 var password by mutableStateOf("")
     private set
@@ -851,14 +854,14 @@ when (partes[1]) {
     claves: ["Nuevo object (o data object/class) AbrirCatalogo que hereda de ResultadoQr", "Nuevo caso \"CATALOGO\" en el when, antes del else", "Entiende que el '0' es necesario porque se exigen 3 partes y un id numérico", "Bonus: menciona manejarlo en la pantalla y navegar con una función"] },
 
   { id: "x11", nivel: "Básico", tema: "Estado y ViewModel", titulo: "Total de unidades del carrito", archivo: "viewmodel/CarritoViewModel.kt",
-    enunciado: "Agrega al CarritoViewModel una función que reciba la lista del carrito y devuelva cuántas unidades hay en total (sumando las cantidades), parecida a calcularSubtotal.",
+    enunciado: "Agrega al CarritoViewModel la función calcularUnidades, que reciba la lista del carrito y devuelva cuántas unidades hay en total (sumando las cantidades), parecida a calcularSubtotal.",
     codigo: `fun calcularSubtotal(lista: List<CarritoItemEntity>): Int = lista.sumOf { it.precio * it.cantidad }
 `,
     solucion: `fun calcularUnidades(lista: List<CarritoItemEntity>): Int = lista.sumOf { it.cantidad }`,
     claves: ["Recibe List<CarritoItemEntity>", "Devuelve Int", "Suma it.cantidad (sumOf, o un for acumulando)"] },
 
   { id: "x12", nivel: "Medio", tema: "Arquitectura", titulo: "Descuento del 10% sobre $30.000", archivo: "util/Formato.kt → ReglasDespacho",
-    enunciado: "Agrega a ReglasDespacho una constante con el monto mínimo (30000) y una función descuento(subtotal) que devuelva el 10% del subtotal si es igual o mayor a ese monto, o 0 si no.",
+    enunciado: "Agrega a ReglasDespacho la constante MONTO_DESCUENTO con el monto mínimo (30000) y una función descuento(subtotal) que devuelva el 10% del subtotal si es igual o mayor a ese monto, o 0 si no.",
     codigo: `object ReglasDespacho {
     const val COSTO_DESPACHO = 3990
     const val MONTO_ENVIO_GRATIS = 50000
@@ -1902,6 +1905,7 @@ function renderReto(r) {
       h("div", { class: "ticket-head" }, h("span", { class: "eyebrow" }, "Desafío · " + r.archivo), h("span", { class: "nivel" }, r.nivel)),
       h("h2", {}, r.titulo),
       h("p", { html: conCodigo(r.enunciado) }),
+      EN_STUDIO.includes(r.id) ? h("p", { class: "small muted", html: conCodigo("También en Android Studio, con el proyecto real y un test que lo revisa: `./estudio/retos.sh empezar " + r.id + "`") }) : null,
       h("div", { class: "code-wrap" }, h("div", { class: "code-label" }, h("label", { for: "ed-" + r.id }, "Tu código (edita aquí)"), h("span", {}, "Tab = 4 espacios")), ta),
       h("div", { class: "acciones" }, btnRev, btnPista, btnSol),
       salida, solucion, botonReportar(r.id))));

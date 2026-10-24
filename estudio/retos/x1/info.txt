@@ -1,0 +1,11 @@
+titulo=Checkbox 'Recordarme' en el login
+nivel=Básico
+archivos=viewmodel/LoginViewModel.kt view/LoginScreen.kt
+---
+Agrega al LoginViewModel un estado Boolean `recordarme` que parta en false
+(con `private set`) y la función `cambiarRecordarme(valor: Boolean)`.
+
+Luego, en LoginScreen, agrega debajo de la contraseña un Checkbox con el
+texto "Recordarme" conectado a ese estado.
+
+El test revisa el ViewModel. El Checkbox lo compruebas corriendo la app.

@@ -1,0 +1,9 @@
+titulo=Nombre de al menos 3 letras
+nivel=Básico
+archivos=viewmodel/RegistroViewModel.kt
+---
+Modifica `validar()` para que, además, exija que el nombre tenga al menos
+3 caracteres (sin contar espacios al inicio o al final).
+
+Mensaje: "El nombre debe tener al menos 3 letras".
+Un nombre vacío debe seguir mostrando "Ingresa tu nombre".

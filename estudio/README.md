@@ -18,4 +18,20 @@ Modos:
 
 Cada pregunta tiene un botón para reportar errores; los reportes los lee el dueño de la página.
 
+## Programar en vivo en Android Studio
+
+Cinco de los desafíos (x1, x8, x10, x11, x12) también se pueden hacer sobre el proyecto real, con un test que revisa si quedó bien. Desde la raíz del repo (en Windows, con Git Bash):
+
+```bash
+./estudio/retos.sh                 # lista los desafíos
+./estudio/retos.sh empezar x8      # muestra el enunciado y agrega el test
+#   ...implementas en Android Studio y pruebas la app en el emulador...
+./estudio/retos.sh revisar x8      # corre el test y muestra tu git diff
+./estudio/retos.sh reiniciar x8    # deshace tus cambios para practicarlo otra vez
+```
+
+Mientras no implementes lo pedido el test no compila, y eso también cuenta como "todavía no". El test se puede correr desde Android Studio con la flecha verde (`mobile/app/src/test/java/cl/oursour/mobile/retos/`). Esa carpeta está en `.gitignore` para que no se suba por error.
+
+Los tests usan Robolectric, así que corren sin emulador. La primera vez Gradle descarga las dependencias y tarda un poco.
+
 Si cambia el código de la app, hay que revisar que las preguntas de "¿dónde está?" y los desafíos sigan calzando.
