@@ -264,7 +264,7 @@ textarea.editor { font: 13.5px/1.6 var(--font-mono); background: var(--code-bg);
    de la app Our Sour (rama main).
    ========================================================================= */
 
-const TEMAS = ["Compose", "Estado y ViewModel", "Navegación", "Tema y Scaffold", "Room", "Gradle y KSP", "Arquitectura", "QR"];
+const TEMAS = ["Compose", "Estado y ViewModel", "Navegación", "Tema y Scaffold", "Room", "Gradle y KSP", "Arquitectura", "QR", "Depuración"];
 
 const MCQ = [
   // ---------- Compose ----------
@@ -326,6 +326,32 @@ const MCQ = [
     e: "collectAsState transforma el Flow en un estado que Compose entiende. Así funciona el contador del carrito (CarritoBoton)." },
   { id: "v14", tema: "Estado y ViewModel", p: "¿Qué dependencia permite usar viewModel() dentro de un Composable?", o: ["lifecycle-viewmodel-compose", "room-runtime", "navigation-compose", "retrofit"], c: 0,
     e: "Es la que el profe agrega en el video de ViewModel. En su proyecto: libs.androidx.lifecycle.viewmodel.compose." },
+  { id: "v15", tema: "Estado y ViewModel", p: "¿Qué indica el guion bajo en _loginCorrecto?", o: ["Es una convención para mostrar que la variable es privada del ViewModel", "Que es una constante", "Que Room la genera", "Que es obligatoria en Kotlin"], c: 0,
+    e: "Además lleva private. El guion bajo es solo para verlo rápido: la privada es la que el ViewModel modifica." },
+  { id: "v16", tema: "Estado y ViewModel", p: "¿Por qué hay dos variables: _loginCorrecto y loginCorrecto?", o: ["La privada (MutableStateFlow) solo la modifica el ViewModel; la pública (asStateFlow) es la que la pantalla lee para enterarse", "Una es para el admin y otra para el cliente", "Porque Kotlin no deja usar una sola", "Una se guarda en Room y la otra no"], c: 0,
+    e: "El profe: no es estrictamente obligatorio, pero es la mejor manera. Es clave para la prueba y para la Unidad 3." },
+  { id: "v17", tema: "Estado y ViewModel", p: "¿Qué hace val loginCorrecto = _loginCorrecto.asStateFlow()?", o: ["Crea una versión de solo lectura conectada a la privada: cuando el ViewModel cambia _loginCorrecto, loginCorrecto cambia igual", "Copia el valor una sola vez", "Convierte el valor en texto", "Guarda el valor en la base de datos"], c: 0,
+    e: "Las variables quedan enlazadas: el ViewModel modifica la privada y la pantalla se entera por la pública." },
+  { id: "v18", tema: "Estado y ViewModel", p: "¿Por qué _loginCorrecto parte en MutableStateFlow(false)?", o: ["Porque se parte asumiendo que el usuario no está logueado", "Porque false es más rápido", "Porque Room lo exige", "Para que la app navegue al abrirse"], c: 0,
+    e: "Cuando el repositorio devuelve un usuario, el ViewModel hace _loginCorrecto.value = true." },
+  { id: "v19", tema: "Estado y ViewModel", p: "¿Qué es el bloque init { } de un ViewModel?", o: ["Código que se ejecuta cuando el ViewModel se crea (su ciclo de vida); ahí se le entrega el DAO al repositorio", "Una función que llama el botón", "Una corrutina", "El nombre de la base de datos"], c: 0,
+    e: "Por buena práctica va después de las variables y antes de las funciones. En LoginViewModel: init { val usuarioDao = AppDatabase.obtener(application).usuarioDao(); usuarioRepository = UsuarioRepository(usuarioDao) }" },
+  { id: "v20", tema: "Estado y ViewModel", p: "¿Por qué private val usuarioRepository: UsuarioRepository no se puede crear sin más?", o: ["Porque el repositorio necesita que le entreguen el DAO (inyección de dependencias), y el DAO sale de la base de datos", "Porque es una interfaz", "Porque es privada", "Porque le falta el suspend"], c: 0,
+    e: "El DAO se saca con AppDatabase.obtener(application).usuarioDao(): gracias al companion object no hay que instanciar la base, y por eso se necesita el application (AndroidViewModel)." },
+  { id: "v21", tema: "Estado y ViewModel", p: "¿Por qué el login del cliente va dentro de viewModelScope.launch { try { ... } catch (e: Exception) { ... } }?", o: ["launch porque las funciones del repositorio son suspend; try/catch para que, si falla la base de datos, se muestre el error en vez de caerse", "Para que corra más lento", "Porque Compose lo exige", "Para guardar el usuario en internet"], c: 0,
+    e: "En el catch también ponen textoVisible = true. El profe dijo que no es lo ideal, pero así al menos el usuario ve que algo falló." },
+  { id: "v22", tema: "Estado y ViewModel", p: "¿Por qué loginConsumidor() ya no devuelve nada ni recibe la función para navegar?", o: ["Porque el resultado queda en loginCorrecto: la pantalla lo observa y navega cuando pasa a true", "Porque las funciones suspend no devuelven nada", "Porque el login falló", "Porque se movió al DAO"], c: 0,
+    e: "Antes recibía onExito. Ahora: val loginCorrecto by loginViewModel.loginCorrecto.collectAsState() y LaunchedEffect(loginCorrecto) { if (loginCorrecto) onLoginConsumidor() }." },
+  { id: "v23", tema: "Estado y ViewModel", p: "En LoginScreen, ¿para qué sirve LaunchedEffect(loginCorrecto) { if (loginCorrecto) onLoginConsumidor() }?", o: ["Ejecuta la navegación una vez cuando loginCorrecto cambia a true, y no en cada redibujo de la pantalla", "Dibuja el botón Ingresar", "Guarda la sesión", "Valida la contraseña"], c: 0,
+    e: "Navegar directo dentro del código de la pantalla se repetiría con cada recomposición. LaunchedEffect se vuelve a ejecutar solo cuando cambia su llave (loginCorrecto)." },
+  { id: "dep1", tema: "Depuración", p: "Pusiste println(\"MQ login\") en el ViewModel. ¿Dónde lo ves?", o: ["En Logcat, filtrando por el texto (por ejemplo tus iniciales) para encontrarlo entre todo lo que muestra el dispositivo", "En la pantalla del emulador", "En el archivo build.gradle.kts", "En la base de datos"], c: 0,
+    e: "Logcat muestra todo lo que pasa en el dispositivo; si tienes dos emuladores, elige el correcto arriba." },
+  { id: "dep2", tema: "Depuración", p: "¿Qué hace un breakpoint (el puntito rojo al lado de la línea)?", o: ["Si ejecutas con Debug (el bichito), la app se detiene en esa línea y puedes ver el valor de las variables", "Borra esa línea", "Hace que la app corra más rápido", "Se detiene aunque ejecutes con el botón verde Run"], c: 0,
+    e: "Con el botón verde (Run) los breakpoints no detienen nada: hay que ejecutar con el bichito (Debug)." },
+  { id: "dep3", tema: "Depuración", p: "Detenido en un breakpoint, ¿qué hace el botón Step Over?", o: ["Avanza a la siguiente línea, para seguir el código paso a paso", "Reinicia el emulador", "Borra el breakpoint", "Cierra la app"], c: 0,
+    e: "Así el profe vio que usuario quedaba en null (no había usuarios) y que el código pasaba por el else que muestra el mensaje." },
+  { id: "dep4", tema: "Depuración", p: "Room dice que no puede verificar la integridad de los datos y que cambió el esquema. ¿Qué haces en desarrollo?", o: ["Desinstalar la app del emulador (Ajustes → Aplicaciones) y volver a ejecutarla, o subir la versión de la base", "Borrar el proyecto", "Cambiar el nombre del DAO", "Reiniciar el computador"], c: 0,
+    e: "Pasa cuando la app ya estaba instalada con otra estructura de la base. En una app publicada se sube la versión con una migración, como hicieron ustedes con MIGRACION_1_2." },
 
   // ---------- Navegación ----------
   { id: "n1", tema: "Navegación", p: "¿Por qué Routes es un object?", o: ["Se usa directo, sin instanciarlo, y deja todas las rutas en un solo archivo", "Porque guarda datos en Room", "Porque es un Composable", "Para que sea privado"], c: 0,
@@ -535,6 +561,8 @@ const ABIERTAS = [
     claves: ["Usan el email como @PrimaryKey", "El correo no se repite, así que identifica a cada usuario", "El profe dijo que también se podía usar el correo como llave primaria", "Con id autogenerado sería @PrimaryKey(autoGenerate = true) val id: Int = 0", "buscarPorEmail busca justamente por la llave primaria"] },
   { id: "o18", tema: "Arquitectura", p: "Si UsuarioRepository solo llama al DAO, ¿para qué sirve?",
     claves: ["Es una capa intermedia (de abstracción) entre el ViewModel y la base de datos", "El ViewModel no necesita saber de dónde vienen los datos", "Recibe el DAO por el constructor (inyección de dependencias)", "Si en la Unidad 3 los usuarios vienen del backend, se cambia el repositorio y no el ViewModel", "Orden: Model → DAO → Database → Repository → ViewModel → View"] },
+  { id: "o19", tema: "Estado y ViewModel", p: "Explica _loginCorrecto y loginCorrecto en su LoginViewModel. ¿Cómo se entera la pantalla de que el login fue correcto?",
+    claves: ["_loginCorrecto: privada (guion bajo + private), MutableStateFlow(false), solo la modifica el ViewModel", "loginCorrecto = _loginCorrecto.asStateFlow(): pública y de solo lectura, enlazada a la privada", "Si el repositorio devuelve un usuario, el ViewModel hace _loginCorrecto.value = true", "La pantalla la lee con collectAsState()", "LaunchedEffect(loginCorrecto) navega al Home cuando pasa a true", "El profe dijo que esto es muy importante para la prueba y la Unidad 3"] },
   { id: "o16", tema: "Estado y ViewModel", p: "¿Por qué CheckoutViewModel se crea en AppNavigation y no dentro de cada pantalla?",
     claves: ["Despacho, Resumen y Pago son un mismo flujo de compra", "Necesitan compartir la misma instancia", "Si cada pantalla creara el suyo con viewModel(), se perderían los datos ingresados en la anterior", "Se pasa como parámetro a las tres pantallas"] }
 ];
@@ -585,7 +613,9 @@ const DONDE = [
   { id: "d22", tema: "Arquitectura", p: "¿Dónde está preparado Retrofit para conectarse al backend en la Unidad 3?", o: ["data/remote/ApiClient.kt y ApiService.kt", "data/local/AppDatabase.kt", "navigation/AppNavigation.kt", "viewmodel/LoginViewModel.kt"], c: 0,
     e: "ApiClient usa BuildConfig.API_BASE_URL (10.0.2.2:8080 en debug). Aún no se usa: la pauta pide no conectar en esta prueba." },
   { id: "d23", tema: "Arquitectura", p: "¿Dónde está la capa que conecta el LoginViewModel con el UsuarioDao?", o: ["data/repository/UsuarioRepository.kt", "data/local/AppDatabase.kt", "data/repository/SesionUsuario.kt", "navigation/AppNavigation.kt"], c: 0,
-    e: "LoginViewModel y RegistroViewModel crean UsuarioRepository(AppDatabase.obtener(application).usuarioDao())." }
+    e: "LoginViewModel y RegistroViewModel crean UsuarioRepository(AppDatabase.obtener(application).usuarioDao())." },
+  { id: "d24", tema: "Estado y ViewModel", p: "¿Dónde se decide navegar al Home cuando el login del cliente es correcto?", o: ["view/LoginScreen.kt → LaunchedEffect(loginCorrecto)", "viewmodel/LoginViewModel.kt → login()", "navigation/Routes.kt", "data/repository/UsuarioRepository.kt"], c: 0,
+    e: "El ViewModel solo cambia _loginCorrecto; la pantalla observa loginCorrecto y llama a onLoginConsumidor()." }
 ];
 
 // Desafíos que también se pueden hacer en Android Studio con estudio/retos.sh
@@ -639,7 +669,7 @@ Row(verticalAlignment = Alignment.CenterVertically) {
         if (validador) {
             onLoginAdmin()
         } else {
-            loginViewModel.loginConsumidor(onLoginConsumidor)
+            loginViewModel.loginConsumidor()
         }
     },
     modifier = Modifier.padding(top = 12.dp).fillMaxWidth().height(50.dp),
@@ -1001,7 +1031,7 @@ const EXPLICAR = [
         if (validador) {
             onLoginAdmin()
         } else {
-            loginViewModel.loginConsumidor(onLoginConsumidor)
+            loginViewModel.loginConsumidor()
         }
     },
     modifier = Modifier.padding(top = 12.dp).fillMaxWidth().height(50.dp),
@@ -1009,7 +1039,7 @@ const EXPLICAR = [
 ) {
     Text(text = "Ingresar")
 }`,
-    claves: ["Primero oculta el mensaje de error (textoVisible = false) para que cada intento parta limpio", "login() valida la cuenta de admin en duro y devuelve true o false", "Si es true, llama a onLoginAdmin(): una función que entrega AppNavigation para navegar al panel", "Si no, loginConsumidor busca al cliente en Room dentro de una corrutina", "Si tampoco existe, el ViewModel activa textoVisible y la pantalla muestra 'Credenciales inválidas'", "Modificadores encadenados: padding arriba, todo el ancho, alto 50 dp, esquinas de 5 dp"] },
+    claves: ["Primero oculta el mensaje de error (textoVisible = false) para que cada intento parta limpio", "login() valida la cuenta de admin en duro y devuelve true o false", "Si es true, llama a onLoginAdmin(): una función que entrega AppNavigation para navegar al panel", "Si no, loginConsumidor() busca al cliente en Room dentro de una corrutina; si lo encuentra, la pantalla navega al ver loginCorrecto en true", "Si tampoco existe, el ViewModel activa textoVisible y la pantalla muestra 'Credenciales inválidas'", "Modificadores encadenados: padding arriba, todo el ancho, alto 50 dp, esquinas de 5 dp"] },
 
   { id: "e2", tema: "Estado y ViewModel", titulo: "login() y guardarSesion()", archivo: "viewmodel/LoginViewModel.kt",
     codigo: `fun login(): Boolean {
@@ -1031,23 +1061,29 @@ private fun guardarSesion(usuario: Usuario) {
     claves: ["validador parte en false y hay un solo return (buena práctica)", "Compara con el admin en duro; ignoreCase permite mayúsculas en el correo", "SesionUsuario.iniciar guarda en memoria quién entró", "guardarSesion escribe la marquita en la tabla sesion", "Usa viewModelScope.launch porque sesionDao.guardar es suspend", "rol.name guarda el enum como texto (ADMINISTRADOR)"] },
 
   { id: "e3", tema: "Room", titulo: "loginConsumidor()", archivo: "viewmodel/LoginViewModel.kt",
-    codigo: `// Valida a los clientes registrados en la base de datos local (Room).
-// Las consultas a Room se ejecutan dentro de una corrutina.
-fun loginConsumidor(onExito: () -> Unit) {
+    codigo: `// El guion bajo indica que es privada: solo el ViewModel la modifica.
+// La pantalla se entera a través de loginCorrecto, que refleja su valor (asStateFlow).
+private val _loginCorrecto = MutableStateFlow(false)
+val loginCorrecto = _loginCorrecto.asStateFlow()
+
+fun loginConsumidor() {
     viewModelScope.launch {
-        // El repositorio llama a la consulta del DAO: devuelve el usuario solo si el correo y la contraseña coinciden
-        val usuario = usuarioRepository.login(email.lowercase(), password)
-        if (usuario != null) {
-            val consumidor = Usuario(usuario.nombre, usuario.email, Rol.CONSUMIDOR)
-            SesionUsuario.iniciar(consumidor)
-            guardarSesion(consumidor)
-            onExito()
-        } else {
+        try {
+            val usuario = usuarioRepository.login(email.lowercase(), password)
+            if (usuario != null) {
+                val consumidor = Usuario(usuario.nombre, usuario.email, Rol.CONSUMIDOR)
+                SesionUsuario.iniciar(consumidor)
+                guardarSesion(consumidor)
+                _loginCorrecto.value = true
+            } else {
+                textoVisible = true
+            }
+        } catch (e: Exception) {
             textoVisible = true
         }
     }
 }`,
-    claves: ["Recibe onExito: la función para navegar al Home si el login es correcto", "viewModelScope.launch porque usuarioRepository.login es suspend", "El ViewModel no habla con el DAO: pasa por UsuarioRepository", "El correo se pasa en minúscula (así se guardó al registrarse)", "login devuelve UsuarioEntity? : null si no coinciden", "Si existe, convierte la entidad al modelo Usuario con rol CONSUMIDOR, inicia sesión y guarda la marquita", "Si es null, activa textoVisible para mostrar el error"] },
+    claves: ["_loginCorrecto (privada, MutableStateFlow) la cambia solo el ViewModel; loginCorrecto (pública, asStateFlow) es la que lee la pantalla", "Parte en false: se asume que no está logueado", "viewModelScope.launch porque usuarioRepository.login es suspend", "try/catch: si falla la base de datos, igual muestra el error", "El ViewModel no habla con el DAO: pasa por UsuarioRepository", "El correo se pasa en minúscula (así se guardó al registrarse)", "login devuelve UsuarioEntity? : null si no coinciden", "Si existe, inicia sesión, guarda la marquita y pone _loginCorrecto.value = true (la pantalla navega al verlo)", "Si es null, activa textoVisible para mostrar el error"] },
 
   { id: "e4", tema: "Room", titulo: "SesionViewModel: ¿con qué pantalla parte la app?", archivo: "viewmodel/SesionViewModel.kt",
     codigo: `class SesionViewModel(application: Application) : AndroidViewModel(application) {
@@ -1362,7 +1398,21 @@ dependencies {
         return usuarioDao.login(email, password)
     }
 }`,
-    claves: ["Es una clase normal, sin anotación (el DAO es una interfaz)", "Recibe el UsuarioDao por el constructor: inyección de dependencias", "usuarios es un Flow que viene de usuarioDao.listar(); no lleva suspend", "Las funciones son suspend porque llaman a funciones suspend del DAO", "login devuelve lo mismo que el DAO, UsuarioEntity? (null si no coinciden)", "El ViewModel usa el repositorio en vez del DAO"] }
+    claves: ["Es una clase normal, sin anotación (el DAO es una interfaz)", "Recibe el UsuarioDao por el constructor: inyección de dependencias", "usuarios es un Flow que viene de usuarioDao.listar(); no lleva suspend", "Las funciones son suspend porque llaman a funciones suspend del DAO", "login devuelve lo mismo que el DAO, UsuarioEntity? (null si no coinciden)", "El ViewModel usa el repositorio en vez del DAO"] },
+  { id: "e18", tema: "Estado y ViewModel", titulo: "init del LoginViewModel", archivo: "viewmodel/LoginViewModel.kt",
+    codigo: `class LoginViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val usuarioRepository: UsuarioRepository
+
+    // ... variables de estado ...
+
+    // Al crearse el ViewModel se le entrega al repositorio el DAO que sale de la base de datos
+    init {
+        val usuarioDao = AppDatabase.obtener(application).usuarioDao()
+        usuarioRepository = UsuarioRepository(usuarioDao)
+    }
+}`,
+    claves: ["AndroidViewModel(application): se necesita el application para abrir la base de datos local", "usuarioRepository se declara arriba, pero se crea en el init", "init se ejecuta cuando el ViewModel se crea (ciclo de vida)", "AppDatabase.obtener(application) devuelve la instancia única sin instanciar la clase (companion object)", "usuarioDao() es la función abstracta de AppDatabase que entrega el DAO", "El DAO se le entrega al repositorio por el constructor (inyección de dependencias)", "Por buena práctica el init va después de las variables y antes de las funciones"] }
 ];
 
 // Etapa 1 de la pauta: lo que se explica mientras corre el video (máx. 7 minutos)

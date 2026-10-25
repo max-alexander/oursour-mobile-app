@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 
 class RegistroViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val usuarioRepository = UsuarioRepository(AppDatabase.obtener(application).usuarioDao())
+    private val usuarioRepository: UsuarioRepository
     private val sesionDao = AppDatabase.obtener(application).sesionDao()
 
     var nombre by mutableStateOf("")
@@ -35,6 +35,11 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
 
     var error by mutableStateOf<String?>(null)
         private set
+
+    init {
+        val usuarioDao = AppDatabase.obtener(application).usuarioDao()
+        usuarioRepository = UsuarioRepository(usuarioDao)
+    }
 
     fun cambiarNombre(valor: String) {
         nombre = valor
