@@ -2,6 +2,7 @@ package cl.oursour.mobile.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -114,11 +115,17 @@ fun LoginScreen(
                     modifier = Modifier.padding(top = 16.dp)
                 )
             } else {
-                TextButton(
-                    onClick = onIrARegistro,
-                    modifier = Modifier.padding(top = 8.dp)
+                Spacer(modifier = Modifier.height(24.dp))
+                // Texto y botón de texto en una fila, centrados en ambos sentidos
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(text = "¿No tienes cuenta? Regístrate")
+                    Text(text = "¿No tienes una cuenta?")
+                    TextButton(onClick = onIrARegistro) {
+                        Text(text = "Regístrate", fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

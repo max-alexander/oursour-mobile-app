@@ -8,8 +8,8 @@ Juego para practicar las etapas 3 (preguntas técnicas) y 4 (programación en vi
 
 Modos:
 
-1. **Preguntas técnicas:** 121 de alternativas y 19 para responder con tus palabras, por tema. Repaso inteligente: lo que fallas vuelve más seguido.
-2. **¿Dónde está?:** 24 preguntas sobre en qué archivo y función está cada funcionalidad.
+1. **Preguntas técnicas:** 128 de alternativas y 20 para responder con tus palabras, por tema. Repaso inteligente: lo que fallas vuelve más seguido.
+2. **¿Dónde está?:** 25 preguntas sobre en qué archivo y función está cada funcionalidad.
 3. **Explicar código:** 18 fragmentos reales de la app para explicar con tus palabras.
 4. **Programar en vivo:** 15 desafíos sobre el código real (modificar e implementar), revisados por Claude.
 5. **En pareja:** uno pregunta con la pauta y el otro responde en voz alta, sin IA.

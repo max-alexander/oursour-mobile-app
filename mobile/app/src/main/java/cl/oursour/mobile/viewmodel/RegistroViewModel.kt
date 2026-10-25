@@ -78,17 +78,21 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
         }
 
         viewModelScope.launch {
-            val correo = email.lowercase()
-            if (usuarioRepository.buscarPorEmail(correo) != null) {
-                error = "Ya existe una cuenta con ese correo"
-                return@launch
+            try {
+                val correo = email.lowercase()
+                if (usuarioRepository.buscarPorEmail(correo) != null) {
+                    error = "Ya existe una cuenta con ese correo"
+                    return@launch
+                }
+                // En la Unidad 3 el registro se hará en el backend (contraseña cifrada con BCrypt)
+                usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
+                SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
+                // "Marquita" de sesión iniciada en la base de datos local
+                sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
+                onExito()
+            } catch (e: Exception) {
+                error = "No se pudo crear la cuenta, intenta de nuevo"
             }
-            // En la Unidad 3 el registro se hará en el backend (contraseña cifrada con BCrypt)
-            usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
-            SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
-            // "Marquita" de sesión iniciada en la base de datos local
-            sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
-            onExito()
         }
     }
 }

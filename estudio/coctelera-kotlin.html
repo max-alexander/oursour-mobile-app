@@ -296,6 +296,14 @@ const MCQ = [
     e: "Las pantallas (LoginScreen, HomeScreen…) son funciones @Composable. Cuando un estado que leen cambia, se recomponen." },
   { id: "c14", tema: "Compose", p: "¿Qué hace singleLine = true en un OutlinedTextField?", o: ["Mantiene el campo en una sola línea (Enter no agrega saltos)", "Permite escribir solo un carácter", "Oculta el texto", "Dibuja una línea bajo el campo"], c: 0,
     e: "Lo usan en correo y contraseña." },
+  { id: "c15", tema: "Compose", p: "¿Qué es un TextButton?", o: ["Un botón que se ve como texto, sin fondo; sirve para acciones secundarias como 'Regístrate'", "Una caja de texto", "Un texto que no se puede tocar", "Un botón que solo funciona en modo oscuro"], c: 0,
+    e: "En el login: Text(\"¿No tienes una cuenta?\") y al lado TextButton(onClick = onIrARegistro) { Text(\"Regístrate\", fontWeight = FontWeight.Bold) }." },
+  { id: "c16", tema: "Compose", p: "En la fila del login, ¿qué hacen horizontalArrangement = Arrangement.Center y verticalAlignment = Alignment.CenterVertically?", o: ["Centran el contenido de la Row a lo ancho y lo alinean al medio en vertical, para que el texto y el botón queden parejos", "Ponen el texto arriba del botón", "Hacen la fila invisible", "Centran la pantalla completa"], c: 0,
+    e: "En una Row el sentido principal es horizontal (Arrangement) y el cruzado es vertical (Alignment). En una Column es al revés." },
+  { id: "c17", tema: "Compose", p: "¿Por qué 'Regístrate' aparece de color sin que le pusieran color?", o: ["Porque el TextButton toma el color primario del tema definido (OursourTheme)", "Porque el texto lleva tilde", "Porque FontWeight.Bold lo pinta", "Es un color al azar"], c: 0,
+    e: "El tema de Material 3 pinta los componentes; con FontWeight.Bold además resalta sobre el texto de al lado." },
+  { id: "c18", tema: "Compose", p: "Generaste RegistroScreen con IA y las variables quedaron dentro de la pantalla. ¿Qué hay que hacer?", o: ["Borrarlas y conectar cada caja al ViewModel: value = registroViewModel.nombre y onValueChange = { registroViewModel.cambiarNombre(it) }", "Nada, así está bien", "Pasarlas al DAO", "Borrar las cajas de texto"], c: 0,
+    e: "El profe le pidió a la IA solo el aspecto visual; la lógica (el ViewModel) la hizo él. Sin value y onValueChange conectados a un estado, la caja no deja escribir." },
 
   // ---------- Estado y ViewModel ----------
   { id: "v1", tema: "Estado y ViewModel", p: "¿Qué es el ViewModel en MVVM?", o: ["La capa intermedia entre la pantalla y los datos: el 'funcionamiento' de la pantalla", "La pantalla misma", "La base de datos", "El archivo de rutas"], c: 0,
@@ -344,6 +352,10 @@ const MCQ = [
     e: "Antes recibía onExito. Ahora: val loginCorrecto by loginViewModel.loginCorrecto.collectAsState() y LaunchedEffect(loginCorrecto) { if (loginCorrecto) onLoginConsumidor() }." },
   { id: "v23", tema: "Estado y ViewModel", p: "En LoginScreen, ¿para qué sirve LaunchedEffect(loginCorrecto) { if (loginCorrecto) onLoginConsumidor() }?", o: ["Ejecuta la navegación una vez cuando loginCorrecto cambia a true, y no en cada redibujo de la pantalla", "Dibuja el botón Ingresar", "Guarda la sesión", "Valida la contraseña"], c: 0,
     e: "Navegar directo dentro del código de la pantalla se repetiría con cada recomposición. LaunchedEffect se vuelve a ejecutar solo cuando cambia su llave (loginCorrecto)." },
+  { id: "v24", tema: "Estado y ViewModel", p: "¿Por qué nombre, email y password del registro usan by mutableStateOf y no el par _privada/pública con StateFlow?", o: ["Son solo valores de las cajas de texto; el par con StateFlow se usa para el funcionamiento, como avisar que el login fue correcto", "Porque StateFlow no acepta textos", "Porque Room lo exige", "Es un error del profe"], c: 0,
+    e: "Igual se protegen con private set y se cambian con funciones (cambiarNombre, cambiarEmail...)." },
+  { id: "v25", tema: "Estado y ViewModel", p: "El profe crea Usuario(0, nombre, mail, pass) aunque id = 0 ya es el valor por defecto. ¿Por qué pasa el 0?", o: ["Porque los argumentos van por posición: sin el 0, nombre quedaría en el lugar del id", "Porque el id no puede ser 0", "Porque Room lo pide", "Para que el id sea siempre 0"], c: 0,
+    e: "Otra opción es nombrar los argumentos: Usuario(nombre = ..., email = ..., password = ...). Su UsuarioEntity no tiene id: la llave es el email." },
   { id: "dep1", tema: "Depuración", p: "Pusiste println(\"MQ login\") en el ViewModel. ¿Dónde lo ves?", o: ["En Logcat, filtrando por el texto (por ejemplo tus iniciales) para encontrarlo entre todo lo que muestra el dispositivo", "En la pantalla del emulador", "En el archivo build.gradle.kts", "En la base de datos"], c: 0,
     e: "Logcat muestra todo lo que pasa en el dispositivo; si tienes dos emuladores, elige el correcto arriba." },
   { id: "dep2", tema: "Depuración", p: "¿Qué hace un breakpoint (el puntito rojo al lado de la línea)?", o: ["Si ejecutas con Debug (el bichito), la app se detiene en esa línea y puedes ver el valor de las variables", "Borra esa línea", "Hace que la app corra más rápido", "Se detiene aunque ejecutes con el botón verde Run"], c: 0,
@@ -352,6 +364,8 @@ const MCQ = [
     e: "Así el profe vio que usuario quedaba en null (no había usuarios) y que el código pasaba por el else que muestra el mensaje." },
   { id: "dep4", tema: "Depuración", p: "Room dice que no puede verificar la integridad de los datos y que cambió el esquema. ¿Qué haces en desarrollo?", o: ["Desinstalar la app del emulador (Ajustes → Aplicaciones) y volver a ejecutarla, o subir la versión de la base", "Borrar el proyecto", "Cambiar el nombre del DAO", "Reiniciar el computador"], c: 0,
     e: "Pasa cuando la app ya estaba instalada con otra estructura de la base. En una app publicada se sube la versión con una migración, como hicieron ustedes con MIGRACION_1_2." },
+  { id: "dep5", tema: "Depuración", p: "¿Cómo compruebas que el usuario realmente se guardó en Room, más allá de un println?", o: ["Con App Inspection (View → Tool Windows → App Inspection): se ven las tablas y se puede correr un SELECT * FROM usuarios", "Abriendo el archivo build.gradle.kts", "Mirando el Logcat del backend", "Reinstalando la app"], c: 0,
+    e: "App Inspection muestra la base de datos (en su app, oursour.db) y la red; esa parte se usará al consumir la API en la Unidad 3." },
 
   // ---------- Navegación ----------
   { id: "n1", tema: "Navegación", p: "¿Por qué Routes es un object?", o: ["Se usa directo, sin instanciarlo, y deja todas las rutas en un solo archivo", "Porque guarda datos en Room", "Porque es un Composable", "Para que sea privado"], c: 0,
@@ -563,6 +577,8 @@ const ABIERTAS = [
     claves: ["Es una capa intermedia (de abstracción) entre el ViewModel y la base de datos", "El ViewModel no necesita saber de dónde vienen los datos", "Recibe el DAO por el constructor (inyección de dependencias)", "Si en la Unidad 3 los usuarios vienen del backend, se cambia el repositorio y no el ViewModel", "Orden: Model → DAO → Database → Repository → ViewModel → View"] },
   { id: "o19", tema: "Estado y ViewModel", p: "Explica _loginCorrecto y loginCorrecto en su LoginViewModel. ¿Cómo se entera la pantalla de que el login fue correcto?",
     claves: ["_loginCorrecto: privada (guion bajo + private), MutableStateFlow(false), solo la modifica el ViewModel", "loginCorrecto = _loginCorrecto.asStateFlow(): pública y de solo lectura, enlazada a la privada", "Si el repositorio devuelve un usuario, el ViewModel hace _loginCorrecto.value = true", "La pantalla la lee con collectAsState()", "LaunchedEffect(loginCorrecto) navega al Home cuando pasa a true", "El profe dijo que esto es muy importante para la prueba y la Unidad 3"] },
+  { id: "o20", tema: "Arquitectura", p: "Recorre capa por capa qué pasa cuando el usuario aprieta Registrar en su app.",
+    claves: ["RegistroScreen: el botón llama a registroViewModel.registrar(onRegistroExitoso)", "RegistroViewModel valida los datos (validar()) y muestra el error si falta algo", "viewModelScope.launch con try/catch porque el repositorio es suspend", "UsuarioRepository.buscarPorEmail e insertar llaman al UsuarioDao", "El DAO (@Insert / @Query) escribe en la tabla usuarios de AppDatabase", "Si todo sale bien inicia sesión, guarda la marquita y navega al Home", "Se puede comprobar con App Inspection"] },
   { id: "o16", tema: "Estado y ViewModel", p: "¿Por qué CheckoutViewModel se crea en AppNavigation y no dentro de cada pantalla?",
     claves: ["Despacho, Resumen y Pago son un mismo flujo de compra", "Necesitan compartir la misma instancia", "Si cada pantalla creara el suyo con viewModel(), se perderían los datos ingresados en la anterior", "Se pasa como parámetro a las tres pantallas"] }
 ];
@@ -615,7 +631,9 @@ const DONDE = [
   { id: "d23", tema: "Arquitectura", p: "¿Dónde está la capa que conecta el LoginViewModel con el UsuarioDao?", o: ["data/repository/UsuarioRepository.kt", "data/local/AppDatabase.kt", "data/repository/SesionUsuario.kt", "navigation/AppNavigation.kt"], c: 0,
     e: "LoginViewModel y RegistroViewModel crean UsuarioRepository(AppDatabase.obtener(application).usuarioDao())." },
   { id: "d24", tema: "Estado y ViewModel", p: "¿Dónde se decide navegar al Home cuando el login del cliente es correcto?", o: ["view/LoginScreen.kt → LaunchedEffect(loginCorrecto)", "viewmodel/LoginViewModel.kt → login()", "navigation/Routes.kt", "data/repository/UsuarioRepository.kt"], c: 0,
-    e: "El ViewModel solo cambia _loginCorrecto; la pantalla observa loginCorrecto y llama a onLoginConsumidor()." }
+    e: "El ViewModel solo cambia _loginCorrecto; la pantalla observa loginCorrecto y llama a onLoginConsumidor()." },
+  { id: "d25", tema: "Compose", p: "¿Dónde está el '¿No tienes una cuenta? Regístrate' del login?", o: ["view/LoginScreen.kt → Row con Text y TextButton(onClick = onIrARegistro)", "view/RegistroScreen.kt", "navigation/Routes.kt", "viewmodel/LoginViewModel.kt"], c: 0,
+    e: "La pantalla solo avisa con onIrARegistro; AppNavigation navega a Routes.REGISTRO." }
 ];
 
 // Desafíos que también se pueden hacer en Android Studio con estudio/retos.sh
@@ -1346,18 +1364,22 @@ fun OursourTheme(
     }
 
     viewModelScope.launch {
-        val correo = email.lowercase()
-        if (usuarioRepository.buscarPorEmail(correo) != null) {
-            error = "Ya existe una cuenta con ese correo"
-            return@launch
+        try {
+            val correo = email.lowercase()
+            if (usuarioRepository.buscarPorEmail(correo) != null) {
+                error = "Ya existe una cuenta con ese correo"
+                return@launch
+            }
+            usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
+            SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
+            sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
+            onExito()
+        } catch (e: Exception) {
+            error = "No se pudo crear la cuenta, intenta de nuevo"
         }
-        usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
-        SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
-        sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
-        onExito()
     }
 }`,
-    claves: ["validar() devuelve un mensaje de error o null", "Si hay error lo muestra y corta con return", "Corrutina porque las funciones del repositorio son suspend", "Revisa que el correo no exista (es la llave primaria)", "return@launch sale solo de la corrutina", "Inserta el usuario, inicia sesión, guarda la marquita y navega con onExito"] },
+    claves: ["validar() devuelve un mensaje de error o null", "Si hay error lo muestra y corta con return", "Corrutina porque las funciones del repositorio son suspend", "Revisa que el correo no exista (es la llave primaria)", "return@launch sale solo de la corrutina", "Inserta el usuario, inicia sesión, guarda la marquita y navega con onExito", "try/catch: si falla la base de datos muestra un error en vez de caerse"] },
 
   { id: "e16", tema: "Gradle y KSP", titulo: "Room en Gradle", archivo: "gradle/libs.versions.toml + app/build.gradle.kts",
     codigo: `// libs.versions.toml
