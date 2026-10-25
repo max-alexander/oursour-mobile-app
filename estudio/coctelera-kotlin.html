@@ -474,6 +474,14 @@ const MCQ = [
     e: "Está en data/repository. La sesión que sobrevive al cerrar la app está en la tabla sesion." },
   { id: "a6", tema: "Arquitectura", p: "En esta etapa, ¿la app móvil debe conectarse al backend?", o: ["No: la pauta lo prohíbe en la Prueba 2; ApiClient y ApiService quedan listos para la Unidad 3", "Sí, obligatorio", "Solo para el login", "Solo en el video"], c: 0,
     e: "Por eso el catálogo vive en CatalogoRepository y los usuarios en Room." },
+  { id: "a7", tema: "Arquitectura", p: "¿Qué diferencia hay entre el DAO y el Repository?", o: ["El DAO es una interfaz con anotaciones (@Dao); el Repository es una clase normal, sin anotación, que llama a las funciones del DAO", "Son lo mismo con otro nombre", "El Repository es una interfaz y el DAO una clase", "El DAO dibuja la pantalla"], c: 0,
+    e: "Su UsuarioRepository solo recibe el UsuarioDao y llama a sus funciones. Es de las capas más fáciles." },
+  { id: "a8", tema: "Arquitectura", p: "class UsuarioRepository(private val usuarioDao: UsuarioDao): ¿qué es pasar el DAO por el constructor?", o: ["Inyección de dependencias: le entregas al repositorio el DAO con el que va a trabajar (como @Autowired en Spring Boot)", "Crear una tabla nueva", "Heredar del DAO", "Una migración"], c: 0,
+    e: "Mismo concepto que el semestre pasado (repository inyectado en el service), solo cambian los nombres de las capas." },
+  { id: "a9", tema: "Arquitectura", p: "En el DAO, login() devuelve UsuarioEntity?. ¿Qué tiene que devolver login() en el Repository?", o: ["También UsuarioEntity?, porque solo devuelve lo que entrega el DAO (puede ser null)", "Boolean", "Unit, porque el repositorio no devuelve nada", "List<UsuarioEntity>"], c: 0,
+    e: "suspend fun login(email: String, password: String): UsuarioEntity? { return usuarioDao.login(email, password) }" },
+  { id: "a10", tema: "Arquitectura", p: "En Android Studio las funciones del Repository aparecen en gris. ¿Qué significa?", o: ["Que todavía no se usan en ninguna parte (nadie las llama)", "Que tienen un error", "Que son privadas", "Que se borrarán al compilar"], c: 0,
+    e: "Cuando el ViewModel las llama, dejan de estar grises y Android Studio muestra cuántos usos tienen." },
 
   // ---------- QR ----------
   { id: "q1", tema: "QR", p: "¿Qué librería usa su app para leer códigos QR?", o: ["ZXing (zxing-android-embedded)", "Room", "Retrofit", "Coil"], c: 0,
@@ -518,13 +526,15 @@ const ABIERTAS = [
   { id: "o12", tema: "Room", p: "¿Qué es una migración de base de datos y por qué la necesitaron?",
     claves: ["Cambio de estructura de la base entre versiones", "Agregaron la tabla sesion: subieron version de 1 a 2", "MIGRACION_1_2 crea la tabla con CREATE TABLE", "Sin migración, la app se cae en teléfonos que ya tenían la versión anterior (o habría que borrar los datos)"] },
   { id: "o13", tema: "Arquitectura", p: "Explica cómo están organizados los paquetes del proyecto y la responsabilidad de cada uno.",
-    claves: ["view: pantallas Compose (y view/components, view/admin)", "viewmodel: lógica y estado de cada pantalla", "navigation: Routes y AppNavigation", "model: data classes (Usuario, Producto, Receta, Ingrediente)", "data/local: Room (AppDatabase, dao, entity)", "data/repository: CatalogoRepository, SesionUsuario", "data/remote: Retrofit para la Unidad 3", "ui/theme: colores, tema y tipografía", "util: formato de precios, reglas de despacho"] },
+    claves: ["view: pantallas Compose (y view/components, view/admin)", "viewmodel: lógica y estado de cada pantalla", "navigation: Routes y AppNavigation", "model: data classes (Usuario, Producto, Receta, Ingrediente)", "data/local: Room (AppDatabase, dao, entity)", "data/repository: UsuarioRepository (llama al UsuarioDao), CatalogoRepository, SesionUsuario", "data/remote: Retrofit para la Unidad 3", "ui/theme: colores, tema y tipografía", "util: formato de precios, reglas de despacho"] },
   { id: "o14", tema: "Gradle y KSP", p: "Nombra dependencias que agregaron al proyecto y para qué sirve cada una.",
     claves: ["lifecycle-viewmodel-compose: viewModel() en Compose", "navigation-compose: NavHost y navegación", "room-runtime / room-ktx / room-compiler (con KSP): base de datos local", "zxing-android-embedded: leer y generar QR", "material-icons-extended: íconos", "retrofit y converter-gson / okhttp: backend en la Unidad 3"] },
   { id: "o15", tema: "Arquitectura", p: "¿Cuál es la diferencia entre la base de datos local y consumir una API REST?",
     claves: ["Local: vive solo en el teléfono; si se pierde el teléfono, se pierden los datos", "Local para preferencias, sesión, caché, carrito, favoritos", "API REST: base compartida en un servidor", "Con la API los datos se recuperan desde otro teléfono", "La mayor parte de una app real funciona con la API"] },
   { id: "o17", tema: "Room", p: "En el video el profe usa un id autogenerado como llave primaria. ¿Qué usa su UsuarioEntity y por qué es válido?",
     claves: ["Usan el email como @PrimaryKey", "El correo no se repite, así que identifica a cada usuario", "El profe dijo que también se podía usar el correo como llave primaria", "Con id autogenerado sería @PrimaryKey(autoGenerate = true) val id: Int = 0", "buscarPorEmail busca justamente por la llave primaria"] },
+  { id: "o18", tema: "Arquitectura", p: "Si UsuarioRepository solo llama al DAO, ¿para qué sirve?",
+    claves: ["Es una capa intermedia (de abstracción) entre el ViewModel y la base de datos", "El ViewModel no necesita saber de dónde vienen los datos", "Recibe el DAO por el constructor (inyección de dependencias)", "Si en la Unidad 3 los usuarios vienen del backend, se cambia el repositorio y no el ViewModel", "Orden: Model → DAO → Database → Repository → ViewModel → View"] },
   { id: "o16", tema: "Estado y ViewModel", p: "¿Por qué CheckoutViewModel se crea en AppNavigation y no dentro de cada pantalla?",
     claves: ["Despacho, Resumen y Pago son un mismo flujo de compra", "Necesitan compartir la misma instancia", "Si cada pantalla creara el suyo con viewModel(), se perderían los datos ingresados en la anterior", "Se pasa como parámetro a las tres pantallas"] }
 ];
@@ -566,14 +576,16 @@ const DONDE = [
     e: "Un when por id devuelve R.drawable.producto_limon, etc.; ImagenProducto la dibuja con painterResource." },
   { id: "d18", tema: "Gradle y KSP", p: "¿Dónde se cambia la versión de Room?", o: ["gradle/libs.versions.toml → [versions] room", "app/build.gradle.kts", "data/local/AppDatabase.kt → version", "settings.gradle.kts"], c: 0,
     e: "Ojo: 'version = 2' de AppDatabase es la versión de SU base de datos, no de la librería." },
-  { id: "d19", tema: "Room", p: "¿Dónde se guarda un usuario nuevo al registrarse?", o: ["viewmodel/RegistroViewModel.kt → registrar() con usuarioDao.insertar", "view/RegistroScreen.kt", "viewmodel/LoginViewModel.kt", "data/repository/SesionUsuario.kt"], c: 0,
+  { id: "d19", tema: "Room", p: "¿Dónde se guarda un usuario nuevo al registrarse?", o: ["viewmodel/RegistroViewModel.kt → registrar() con usuarioRepository.insertar", "view/RegistroScreen.kt", "viewmodel/LoginViewModel.kt", "data/repository/SesionUsuario.kt"], c: 0,
     e: "Antes valida con validar() y revisa con buscarPorEmail que el correo no exista. Luego guarda la marquita de sesión." },
   { id: "d20", tema: "Navegación", p: "¿Dónde se borra la marquita de sesión al cerrar sesión?", o: ["viewmodel/SesionViewModel.kt → cerrarSesion() (llamado desde AppNavigation)", "view/HomeScreen.kt → IconButton", "data/local/AppDatabase.kt", "viewmodel/LoginViewModel.kt"], c: 0,
     e: "HomeScreen solo avisa con onCerrarSesion; AppNavigation llama sesionViewModel.cerrarSesion() y navega a Bienvenida con popUpTo(0)." },
   { id: "d21", tema: "Estado y ViewModel", p: "¿Dónde se crea el ViewModel que comparten Despacho, Resumen y Pago?", o: ["navigation/AppNavigation.kt → val checkoutViewModel: CheckoutViewModel = viewModel()", "view/DespachoScreen.kt", "view/PagoScreen.kt", "MainActivity.kt"], c: 0,
     e: "Se pasa como parámetro a las tres pantallas para compartir la misma instancia." },
   { id: "d22", tema: "Arquitectura", p: "¿Dónde está preparado Retrofit para conectarse al backend en la Unidad 3?", o: ["data/remote/ApiClient.kt y ApiService.kt", "data/local/AppDatabase.kt", "navigation/AppNavigation.kt", "viewmodel/LoginViewModel.kt"], c: 0,
-    e: "ApiClient usa BuildConfig.API_BASE_URL (10.0.2.2:8080 en debug). Aún no se usa: la pauta pide no conectar en esta prueba." }
+    e: "ApiClient usa BuildConfig.API_BASE_URL (10.0.2.2:8080 en debug). Aún no se usa: la pauta pide no conectar en esta prueba." },
+  { id: "d23", tema: "Arquitectura", p: "¿Dónde está la capa que conecta el LoginViewModel con el UsuarioDao?", o: ["data/repository/UsuarioRepository.kt", "data/local/AppDatabase.kt", "data/repository/SesionUsuario.kt", "navigation/AppNavigation.kt"], c: 0,
+    e: "LoginViewModel y RegistroViewModel crean UsuarioRepository(AppDatabase.obtener(application).usuarioDao())." }
 ];
 
 // Desafíos que también se pueden hacer en Android Studio con estudio/retos.sh
@@ -1023,8 +1035,8 @@ private fun guardarSesion(usuario: Usuario) {
 // Las consultas a Room se ejecutan dentro de una corrutina.
 fun loginConsumidor(onExito: () -> Unit) {
     viewModelScope.launch {
-        // La consulta del DAO devuelve el usuario solo si el correo y la contraseña coinciden
-        val usuario = usuarioDao.login(email.lowercase(), password)
+        // El repositorio llama a la consulta del DAO: devuelve el usuario solo si el correo y la contraseña coinciden
+        val usuario = usuarioRepository.login(email.lowercase(), password)
         if (usuario != null) {
             val consumidor = Usuario(usuario.nombre, usuario.email, Rol.CONSUMIDOR)
             SesionUsuario.iniciar(consumidor)
@@ -1035,7 +1047,7 @@ fun loginConsumidor(onExito: () -> Unit) {
         }
     }
 }`,
-    claves: ["Recibe onExito: la función para navegar al Home si el login es correcto", "viewModelScope.launch porque usuarioDao.login es suspend", "El correo se pasa en minúscula (así se guardó al registrarse)", "login devuelve UsuarioEntity? : null si no coinciden", "Si existe, convierte la entidad al modelo Usuario con rol CONSUMIDOR, inicia sesión y guarda la marquita", "Si es null, activa textoVisible para mostrar el error"] },
+    claves: ["Recibe onExito: la función para navegar al Home si el login es correcto", "viewModelScope.launch porque usuarioRepository.login es suspend", "El ViewModel no habla con el DAO: pasa por UsuarioRepository", "El correo se pasa en minúscula (así se guardó al registrarse)", "login devuelve UsuarioEntity? : null si no coinciden", "Si existe, convierte la entidad al modelo Usuario con rol CONSUMIDOR, inicia sesión y guarda la marquita", "Si es null, activa textoVisible para mostrar el error"] },
 
   { id: "e4", tema: "Room", titulo: "SesionViewModel: ¿con qué pantalla parte la app?", archivo: "viewmodel/SesionViewModel.kt",
     codigo: `class SesionViewModel(application: Application) : AndroidViewModel(application) {
@@ -1299,17 +1311,17 @@ fun OursourTheme(
 
     viewModelScope.launch {
         val correo = email.lowercase()
-        if (usuarioDao.buscarPorEmail(correo) != null) {
+        if (usuarioRepository.buscarPorEmail(correo) != null) {
             error = "Ya existe una cuenta con ese correo"
             return@launch
         }
-        usuarioDao.insertar(UsuarioEntity(correo, nombre.trim(), password))
+        usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
         SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
         sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
         onExito()
     }
 }`,
-    claves: ["validar() devuelve un mensaje de error o null", "Si hay error lo muestra y corta con return", "Corrutina para usar el DAO", "Revisa que el correo no exista (es la llave primaria)", "return@launch sale solo de la corrutina", "Inserta el usuario, inicia sesión, guarda la marquita y navega con onExito"] },
+    claves: ["validar() devuelve un mensaje de error o null", "Si hay error lo muestra y corta con return", "Corrutina porque las funciones del repositorio son suspend", "Revisa que el correo no exista (es la llave primaria)", "return@launch sale solo de la corrutina", "Inserta el usuario, inicia sesión, guarda la marquita y navega con onExito"] },
 
   { id: "e16", tema: "Gradle y KSP", titulo: "Room en Gradle", archivo: "gradle/libs.versions.toml + app/build.gradle.kts",
     codigo: `// libs.versions.toml
@@ -1334,7 +1346,23 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 }`,
-    claves: ["El .toml centraliza versiones: [versions], [libraries], [plugins]", "version.ref usa la variable de la versión", "KSP (Kotlin Symbol Processing) convierte las anotaciones de Room en código", "room-runtime: Room mientras la app corre; room-ktx: suspend y Flow", "room-compiler va con ksp(...) porque solo se usa al compilar", "alias(libs.plugins.ksp) activa el plugin en la app; después de cambiar hay que sincronizar"] }
+    claves: ["El .toml centraliza versiones: [versions], [libraries], [plugins]", "version.ref usa la variable de la versión", "KSP (Kotlin Symbol Processing) convierte las anotaciones de Room en código", "room-runtime: Room mientras la app corre; room-ktx: suspend y Flow", "room-compiler va con ksp(...) porque solo se usa al compilar", "alias(libs.plugins.ksp) activa el plugin en la app; después de cambiar hay que sincronizar"] },
+  { id: "e17", tema: "Arquitectura", titulo: "UsuarioRepository", archivo: "data/repository/UsuarioRepository.kt",
+    codigo: `class UsuarioRepository(private val usuarioDao: UsuarioDao) {
+
+    // Flow: los usuarios van saliendo por el "tubito", por eso no lleva suspend
+    val usuarios: Flow<List<UsuarioEntity>> = usuarioDao.listar()
+
+    suspend fun insertar(usuario: UsuarioEntity) {
+        usuarioDao.insertar(usuario)
+    }
+
+    // Si en el DAO el retorno puede ser null (?), aquí también
+    suspend fun login(email: String, password: String): UsuarioEntity? {
+        return usuarioDao.login(email, password)
+    }
+}`,
+    claves: ["Es una clase normal, sin anotación (el DAO es una interfaz)", "Recibe el UsuarioDao por el constructor: inyección de dependencias", "usuarios es un Flow que viene de usuarioDao.listar(); no lleva suspend", "Las funciones son suspend porque llaman a funciones suspend del DAO", "login devuelve lo mismo que el DAO, UsuarioEntity? (null si no coinciden)", "El ViewModel usa el repositorio en vez del DAO"] }
 ];
 
 // Etapa 1 de la pauta: lo que se explica mientras corre el video (máx. 7 minutos)
@@ -1342,7 +1370,7 @@ const PRESENTACION = [
   { id: "p1", titulo: "Organización de los paquetes",
     claves: ["view (pantallas, components, admin)", "viewmodel", "navigation", "model", "data/local (Room: AppDatabase, dao, entity)", "data/repository", "data/remote (Retrofit, Unidad 3)", "ui/theme", "util"] },
   { id: "p2", titulo: "Responsabilidad de cada paquete",
-    claves: ["view solo muestra y recibe acciones", "viewmodel tiene estado y lógica (MVVM)", "navigation define rutas y une rutas con pantallas", "data/local guarda en el teléfono", "repository entrega datos al ViewModel (catálogo en memoria)", "ui/theme da el estilo consistente"] },
+    claves: ["view solo muestra y recibe acciones", "viewmodel tiene estado y lógica (MVVM)", "navigation define rutas y une rutas con pantallas", "data/local guarda en el teléfono", "repository entrega datos al ViewModel (UsuarioRepository desde Room, catálogo en memoria)", "ui/theme da el estilo consistente"] },
   { id: "p3", titulo: "Componentes gráficos utilizados",
     claves: ["Scaffold con TopAppBar (OurSourTopBar), FloatingActionButton y SnackbarHost", "OutlinedTextField, Button, TextButton, Checkbox, RadioButton, FilterChip", "LazyColumn para listas y FlowRow para chips de ingredientes", "Card para productos, recetas y opciones del Home", "Badge en el carrito, AlertDialog para confirmar", "Image con painterResource para los productos y QR generado", "Íconos de Material, componentes reutilizables en Componentes.kt"] },
   { id: "p4", titulo: "Dependencias incorporadas y su función",

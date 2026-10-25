@@ -14,6 +14,8 @@ RAIZ="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 RETOS="$RAIZ/estudio/retos"
 CODIGO="mobile/app/src/main/java/cl/oursour/mobile"
 DESTINO="$RAIZ/mobile/app/src/test/java/cl/oursour/mobile/retos"
+# Copia de los archivos tal como estaban al empezar (dentro de .git, así no se sube ni se ve en git status)
+RESPALDO="$(git -C "$RAIZ" rev-parse --absolute-git-dir)/retos-respaldo"
 
 campo() { sed -n "s/^$2=//p" "$RETOS/$1/info.txt"; }
 enunciado() { sed '1,/^---$/d' "$RETOS/$1/info.txt"; }
@@ -49,11 +51,12 @@ lista() {
 
 empezar() {
     validar_id "$1"
-    cambiados="$(git -C "$RAIZ" status --porcelain -- $(archivos "$1"))"
-    if [ -n "$cambiados" ]; then
-        echo "Ojo: estos archivos ya tienen cambios sin guardar en git:"
-        echo "$cambiados"
-        echo
+    # Si ya lo habías empezado, se conserva la copia original para que reiniciar vuelva al inicio
+    if [ ! -d "$RESPALDO/$1" ]; then
+        for f in $(archivos "$1"); do
+            mkdir -p "$RESPALDO/$1/$(dirname "$f")"
+            cp "$RAIZ/$f" "$RESPALDO/$1/$f"
+        done
     fi
     poner_test "$1"
 
@@ -98,12 +101,17 @@ revisar() {
 
 reiniciar() {
     validar_id "$1"
-    echo "Se van a borrar tus cambios en:"
+    echo "Estos archivos van a volver a como estaban cuando empezaste $1:"
     archivos "$1" | sed 's/^/  /'
     printf "¿Seguro? (s/n) "
     read -r respuesta
     [ "$respuesta" = "s" ] || { echo "No se cambió nada."; exit 0; }
-    git -C "$RAIZ" checkout -- $(archivos "$1")
+    if [ -d "$RESPALDO/$1" ]; then
+        for f in $(archivos "$1"); do cp "$RESPALDO/$1/$f" "$RAIZ/$f"; done
+        rm -rf "${RESPALDO:?}/$1"
+    else
+        git -C "$RAIZ" checkout -- $(archivos "$1")
+    fi
     rm -f "$DESTINO/$(clase "$1").kt"
     rmdir "$DESTINO" 2>/dev/null
     echo "Listo, $1 quedó como al principio."

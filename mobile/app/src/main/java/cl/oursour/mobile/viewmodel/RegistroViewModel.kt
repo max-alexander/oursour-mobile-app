@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
 import cl.oursour.mobile.data.local.entity.SesionEntity
 import cl.oursour.mobile.data.local.entity.UsuarioEntity
+import cl.oursour.mobile.data.repository.UsuarioRepository
 import cl.oursour.mobile.data.repository.SesionUsuario
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
@@ -17,7 +18,7 @@ import kotlinx.coroutines.launch
 
 class RegistroViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val usuarioDao = AppDatabase.obtener(application).usuarioDao()
+    private val usuarioRepository = UsuarioRepository(AppDatabase.obtener(application).usuarioDao())
     private val sesionDao = AppDatabase.obtener(application).sesionDao()
 
     var nombre by mutableStateOf("")
@@ -73,12 +74,12 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
 
         viewModelScope.launch {
             val correo = email.lowercase()
-            if (usuarioDao.buscarPorEmail(correo) != null) {
+            if (usuarioRepository.buscarPorEmail(correo) != null) {
                 error = "Ya existe una cuenta con ese correo"
                 return@launch
             }
             // En la Unidad 3 el registro se hará en el backend (contraseña cifrada con BCrypt)
-            usuarioDao.insertar(UsuarioEntity(correo, nombre.trim(), password))
+            usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
             SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
             // "Marquita" de sesión iniciada en la base de datos local
             sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
