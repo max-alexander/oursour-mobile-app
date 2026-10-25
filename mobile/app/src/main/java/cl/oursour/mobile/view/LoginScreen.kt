@@ -15,6 +15,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +37,12 @@ fun LoginScreen(
     onIrARegistro: () -> Unit,
     loginViewModel: LoginViewModel = viewModel()
 ) {
+    // La pantalla se entera del resultado del login por la variable pública del ViewModel
+    val loginCorrecto by loginViewModel.loginCorrecto.collectAsState()
+    LaunchedEffect(loginCorrecto) {
+        if (loginCorrecto) onLoginConsumidor()
+    }
+
     Scaffold(
         topBar = { OurSourTopBar(titulo = "", onVolver = onVolver) }
     ) { padding ->
@@ -80,7 +89,7 @@ fun LoginScreen(
                     } else {
                         // Si no es el admin, se busca entre los clientes registrados;
                         // si tampoco existe, el ViewModel muestra el mensaje
-                        loginViewModel.loginConsumidor(onLoginConsumidor)
+                        loginViewModel.loginConsumidor()
                     }
                 },
                 modifier = Modifier.padding(top = 12.dp).fillMaxWidth().height(50.dp),
