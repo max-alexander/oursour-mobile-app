@@ -125,7 +125,7 @@ fun GestionCatalogoScreen(
                     0 -> items(CatalogoRepository.recetas, key = { it.id }) { receta ->
                         FilaCatalogo(
                             titulo = receta.titulo,
-                            detalle = "${receta.tipo.etiqueta.dropLast(1)} · ${receta.ingredientes.size} ingredientes",
+                            detalle = "${receta.tipo.singular} · ${receta.ingredientes.size} ingredientes",
                             onEditar = { onEditarReceta(receta.id) },
                             onEliminar = {
                                 confirmarEliminar = "¿Eliminar la receta \"${receta.titulo}\"?" to {

@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -38,6 +39,9 @@ fun AdminPanelScreen(
     onMetricas: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
+    // remember: conserva el nombre mientras la pantalla sale al cerrar sesión
+    val nombre = remember { SesionUsuario.usuario?.nombre ?: "Administrador" }
+
     Scaffold(
         topBar = {
             OurSourTopBar(titulo = "Panel administrador", acciones = {
@@ -54,7 +58,7 @@ fun AdminPanelScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
         ) {
-            Text("Hola, ${SesionUsuario.usuario?.nombre ?: "Administrador"}", style = MaterialTheme.typography.headlineSmall)
+            Text("Hola, $nombre", style = MaterialTheme.typography.headlineSmall)
             Text(
                 "Catálogo actual: ${CatalogoRepository.recetas.size} recetas · " +
                     "${CatalogoRepository.ingredientes.size} ingredientes · ${CatalogoRepository.productos.size} productos",

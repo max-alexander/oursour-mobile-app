@@ -128,7 +128,7 @@ fun RecetaDetalleScreen(
                 Spacer(Modifier.width(16.dp))
                 Column {
                     Text(receta.titulo, style = MaterialTheme.typography.headlineSmall)
-                    Text(receta.tipo.etiqueta.dropLast(1), color = MaterialTheme.colorScheme.tertiary)
+                    Text(receta.tipo.singular, color = MaterialTheme.colorScheme.tertiary)
                 }
             }
             Spacer(Modifier.height(8.dp))
