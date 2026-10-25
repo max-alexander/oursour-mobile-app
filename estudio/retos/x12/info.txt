@@ -1,0 +1,7 @@
+titulo=Descuento del 10% sobre $30.000
+nivel=Medio
+archivos=util/Formato.kt
+---
+Agrega a `ReglasDespacho` la constante `MONTO_DESCUENTO` (30000) y la función
+`descuento(subtotal: Int): Int`, que devuelva el 10% del subtotal si es igual
+o mayor a ese monto, o 0 si no.

@@ -1,0 +1,11 @@
+titulo=Nuevo tipo de QR: CATALOGO
+nivel=Desafío
+archivos=viewmodel/EscanerQrViewModel.kt view/EscanerQrScreen.kt
+---
+Agrega soporte para el código OURSOUR:CATALOGO:0, que debe devolver un nuevo
+resultado `ResultadoQr.AbrirCatalogo` (sin datos).
+
+Agrega el resultado a la sealed class y el caso al `when` de `procesarCodigo`.
+Bonus: manéjalo en `manejarCodigo` de EscanerQrScreen para navegar al catálogo.
+
+Pruébalo en el emulador escribiendo el código en "¿Sin cámara? Ingresa el código".
