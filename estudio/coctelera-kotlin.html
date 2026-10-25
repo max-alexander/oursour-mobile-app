@@ -385,7 +385,7 @@ const MCQ = [
   { id: "r3", tema: "Room", p: "¿Para qué sirve tableName = \"usuarios\" en @Entity?", o: ["Pone el nombre de la tabla, que se usa en las consultas SQL", "Es el nombre de la base de datos", "Es el nombre del DAO", "Es obligatorio y debe ser igual a la clase"], c: 0,
     e: "Sin tableName la tabla se llamaría como la clase. Lo importante es recordar el nombre para los SELECT." },
   { id: "r4", tema: "Room", p: "@PrimaryKey(autoGenerate = true) val id: Int = 0 significa…", o: ["id es la llave primaria y Room la genera sola (1, 2, 3…)", "id siempre vale 0", "id se puede repetir", "id se guarda en internet"], c: 0,
-    e: "Lo usan en PedidoEntity y EventoBusquedaEntity. En UsuarioEntity la llave primaria es el email." },
+    e: "El profe dijo que @PrimaryKey también te la pregunta en la prueba. Lo usan en PedidoEntity y EventoBusquedaEntity. En UsuarioEntity la llave primaria es el email." },
   { id: "r5", tema: "Room", p: "¿Qué significa DAO?", o: ["Data Access Object: la capa que habla directo con la base de datos", "Data Android Object", "Database Application Order", "Direct API Output"], c: 0,
     e: "El DAO puede guardar, extraer, modificar y eliminar información. Lo ideal es un DAO por cada tabla." },
   { id: "r6", tema: "Room", p: "¿Por qué las funciones del DAO no tienen cuerpo?", o: ["El DAO es una interfaz; KSP genera el código a partir de las anotaciones", "Porque están incompletas", "Porque Room las descarga de internet", "Porque son privadas"], c: 0,
@@ -412,6 +412,20 @@ const MCQ = [
     e: "No existe @Select. Con @Query escribes cualquier SQL." },
   { id: "r17", tema: "Room", p: "En su app, ¿cómo sabe al abrirse si el usuario ya había iniciado sesión?", o: ["Busca una fila en la tabla sesion (la 'marquita'); si existe, parte en el Home", "Le pregunta al backend", "Lee un archivo de texto", "Siempre pide login"], c: 0,
     e: "SesionViewModel llama sesionDao.obtener() en su init. Cerrar sesión borra esa fila." },
+  { id: "r18", tema: "Room", p: "Si pones @Entity sin tableName en data class Usuario, ¿cómo se llama la tabla?", o: ["Usuario, igual que la clase (con mayúscula)", "usuarios", "tabla1", "No se crea ninguna tabla"], c: 0,
+    e: "Con tableName le das un nombre normalizado (ellos usan \"usuarios\"). Ese es el nombre que va en las consultas SQL." },
+  { id: "r19", tema: "Room", p: "¿Hay que crear un DAO por cada clase del modelo?", o: ["Por cada clase que se convierte en tabla (@Entity) es la buena práctica; todo en un DAO se puede, pero cuesta más mantenerlo", "Sí, por cada clase, aunque no sea tabla", "No, siempre va uno solo para toda la app", "Solo si la clase tiene llave primaria"], c: 0,
+    e: "Su app tiene un DAO por tabla: UsuarioDao, SesionDao, CarritoDao, PedidoDao, IngredienteFrecuenteDao y EventoBusquedaDao." },
+  { id: "r20", tema: "Room", p: "¿Por qué se crea el DAO antes que la clase de la base de datos?", o: ["Porque la Database necesita que el modelo (@Entity) y el DAO ya existan: los usa adentro", "Porque el DAO se compila más rápido", "Da lo mismo el orden", "Porque la Database va dentro del DAO"], c: 0,
+    e: "En AppDatabase, entities = [...] lista las entidades y hay una función abstracta que devuelve cada DAO." },
+  { id: "r21", tema: "Room", p: "¿Por qué en @PrimaryKey(autoGenerate = true) val id: Int = 0 el id parte en 0?", o: ["Para no tener que pasarlo al crear el objeto: con 0 Room entiende que debe generarlo y parte en 1", "Porque el primer registro tiene id 0", "Porque Room no acepta otros números", "Para que todos los registros tengan id 0"], c: 0,
+    e: "Al insertar, Room reemplaza ese 0 por el siguiente número: 1, 2, 3…" },
+  { id: "r22", tema: "Room", p: "Si escribes @Entity y Android Studio no encuentra la importación, ¿qué pasó?", o: ["Room no está configurado: faltan las dependencias (y KSP) en Gradle", "Hay que reiniciar el emulador", "Falta el tableName", "La clase no es data class"], c: 0,
+    e: "Las anotaciones de Room vienen de la librería: sin la configuración previa en libs.versions.toml y build.gradle.kts no existen." },
+  { id: "r23", tema: "Room", p: "A Usuario le agregaste id y nombre. ¿Por qué el ViewModel que hacía Usuario(email, password) ahora da error?", o: ["El constructor cambió: ahora la clase pide más parámetros, así que el llamado anterior ya no es válido", "Porque Room borró la clase", "Porque el ViewModel no puede usar data class", "Porque falta el suspend"], c: 0,
+    e: "Por eso el profe comentó el usuario en duro del ViewModel: el login pasa a hacerse contra la base de datos." },
+  { id: "r24", tema: "Room", p: "¿Para qué sirve LIMIT 1 en la consulta del login?", o: ["Asegura que la consulta devuelva como máximo un registro, porque la función devuelve un solo usuario", "Limita el login a un intento", "Hace que la contraseña tenga 1 carácter", "Es obligatorio en todo @Query"], c: 0,
+    e: "Puede estar de más si el correo no se repite, pero deja claro que esperas un solo resultado. Su login(email, password) y buscarPorEmail lo usan." },
 
   // ---------- Gradle y KSP ----------
   { id: "g1", tema: "Gradle y KSP", p: "¿Para qué sirve el archivo libs.versions.toml?", o: ["Centraliza las versiones de dependencias y plugins del proyecto", "Guarda las rutas", "Es la base de datos", "Define los colores"], c: 0,
@@ -495,6 +509,8 @@ const ABIERTAS = [
     claves: ["lifecycle-viewmodel-compose: viewModel() en Compose", "navigation-compose: NavHost y navegación", "room-runtime / room-ktx / room-compiler (con KSP): base de datos local", "zxing-android-embedded: leer y generar QR", "material-icons-extended: íconos", "retrofit y converter-gson / okhttp: backend en la Unidad 3"] },
   { id: "o15", tema: "Arquitectura", p: "¿Cuál es la diferencia entre la base de datos local y consumir una API REST?",
     claves: ["Local: vive solo en el teléfono; si se pierde el teléfono, se pierden los datos", "Local para preferencias, sesión, caché, carrito, favoritos", "API REST: base compartida en un servidor", "Con la API los datos se recuperan desde otro teléfono", "La mayor parte de una app real funciona con la API"] },
+  { id: "o17", tema: "Room", p: "En el video el profe usa un id autogenerado como llave primaria. ¿Qué usa su UsuarioEntity y por qué es válido?",
+    claves: ["Usan el email como @PrimaryKey", "El correo no se repite, así que identifica a cada usuario", "El profe dijo que también se podía usar el correo como llave primaria", "Con id autogenerado sería @PrimaryKey(autoGenerate = true) val id: Int = 0", "buscarPorEmail busca justamente por la llave primaria"] },
   { id: "o16", tema: "Estado y ViewModel", p: "¿Por qué CheckoutViewModel se crea en AppNavigation y no dentro de cada pantalla?",
     claves: ["Despacho, Resumen y Pago son un mismo flujo de compra", "Necesitan compartir la misma instancia", "Si cada pantalla creara el suyo con viewModel(), se perderían los datos ingresados en la anterior", "Se pasa como parámetro a las tres pantallas"] }
 ];
@@ -885,7 +901,7 @@ fun HomeScreen(
     onCarrito: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
-    val nombre = SesionUsuario.usuario?.nombre ?: "Invitado"
+    val nombre = remember { SesionUsuario.usuario?.nombre ?: "Invitado" }
     // ...
     Text("Hola, \$nombre 👋", style = MaterialTheme.typography.headlineSmall)
     Text("¿Qué vamos a preparar hoy?", color = MaterialTheme.colorScheme.onSurfaceVariant)
