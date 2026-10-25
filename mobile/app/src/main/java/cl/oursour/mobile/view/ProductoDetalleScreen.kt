@@ -134,7 +134,7 @@ fun ProductoDetalleScreen(
                     recetas.forEachIndexed { indice, receta ->
                         ListItem(
                             headlineContent = { Text(receta.titulo) },
-                            supportingContent = { Text(receta.tipo.etiqueta.dropLast(1)) },
+                            supportingContent = { Text(receta.tipo.singular) },
                             leadingContent = { IconoReceta(receta.tipo, tamano = 40.dp) },
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                             modifier = Modifier.clickable { onVerReceta(receta.id) }

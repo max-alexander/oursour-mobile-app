@@ -89,7 +89,7 @@ fun RecetaFormScreen(
                     FilterChip(
                         selected = formViewModel.tipo == tipo,
                         onClick = { formViewModel.cambiarTipo(tipo) },
-                        label = { Text(tipo.etiqueta.dropLast(1)) }
+                        label = { Text(tipo.singular) }
                     )
                 }
             }

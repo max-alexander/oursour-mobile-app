@@ -1,8 +1,9 @@
 package cl.oursour.mobile.model
 
-enum class TipoReceta(val etiqueta: String) {
-    COCTEL("Cócteles"),
-    MOCKTAIL("Mocktails")
+// etiqueta: plural para pestañas y títulos · singular: para una receta en particular
+enum class TipoReceta(val etiqueta: String, val singular: String) {
+    COCTEL("Cócteles", "Cóctel"),
+    MOCKTAIL("Mocktails", "Mocktail")
 }
 
 // Ingrediente dentro de una receta, con su dosificación
