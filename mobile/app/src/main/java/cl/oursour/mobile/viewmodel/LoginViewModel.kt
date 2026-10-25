@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
 import cl.oursour.mobile.data.local.entity.SesionEntity
+import cl.oursour.mobile.data.repository.UsuarioRepository
 import cl.oursour.mobile.data.repository.SesionUsuario
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
@@ -15,7 +16,7 @@ import kotlinx.coroutines.launch
 
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val usuarioDao = AppDatabase.obtener(application).usuarioDao()
+    private val usuarioRepository = UsuarioRepository(AppDatabase.obtener(application).usuarioDao())
     private val sesionDao = AppDatabase.obtener(application).sesionDao()
 
     // Cuenta de administrador de prueba (en la Unidad 3 la validará el backend con JWT y roles)
@@ -56,8 +57,8 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     // Las consultas a Room se ejecutan dentro de una corrutina.
     fun loginConsumidor(onExito: () -> Unit) {
         viewModelScope.launch {
-            // La consulta del DAO devuelve el usuario solo si el correo y la contraseña coinciden
-            val usuario = usuarioDao.login(email.lowercase(), password)
+            // El repositorio llama a la consulta del DAO: devuelve el usuario solo si el correo y la contraseña coinciden
+            val usuario = usuarioRepository.login(email.lowercase(), password)
             if (usuario != null) {
                 val consumidor = Usuario(usuario.nombre, usuario.email, Rol.CONSUMIDOR)
                 SesionUsuario.iniciar(consumidor)
