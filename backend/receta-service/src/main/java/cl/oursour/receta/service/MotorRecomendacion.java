@@ -59,6 +59,8 @@ public class MotorRecomendacion {
 		if (seleccionados.isEmpty()) {
 			return;
 		}
+		// Una búsqueda (el valor es cuántos ingredientes se marcaron)
+		eventoRepository.save(new Evento(Evento.BUSQUEDA, String.valueOf(seleccionados.size())));
 		for (Long id : seleccionados) {
 			eventoRepository.save(new Evento(Evento.INGREDIENTE, id.toString()));
 		}
