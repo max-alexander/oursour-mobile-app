@@ -60,15 +60,17 @@ La interpretación está en `EscanerQrViewModel.procesarCodigo()`. Los QR de pru
 
 ## Guion sugerido para el video (≤ 7 min)
 
-1. Bienvenida → Crear cuenta (mostrar validaciones) → Home.
-2. Mi Despensa: buscar, marcar ingredientes, guardar ⭐ frecuentes.
-3. Ver recetas compatibles (% de coincidencia, pestañas Cócteles/Mocktails).
-4. Detalle de receta: ✓/✗ ingredientes, pasos, "Añadir al carro".
-5. Carro: cambiar cantidades, eliminar, envío gratis sobre $50.000.
-6. Despacho → Resumen → Pago (primero tarjeta rechazada `...0000`, luego aprobada) → Pedido confirmado → Mis pedidos.
-7. Cerrar y reabrir la app: la sesión, el carro, los frecuentes y los pedidos siguen ahí (**Room**). Mostrar en App Inspection las tablas y en Logcat (`okhttp`) las peticiones al backend con el token.
-8. Escanear QR de un producto, de una receta y de un ingrediente.
-9. Cerrar sesión → Acceso administrador → Gestionar catálogo (crear/editar/eliminar) → Métricas.
+Antes de grabar: `docker compose up -d` en `backend/`, levantar los 6 servicios y esperar ~3 min. Tener abiertos el dashboard de Eureka (http://localhost:8761), Android Studio con Logcat (filtro `okhttp`) y App Inspection.
+
+1. **(0:00–0:40) Arquitectura.** Mostrar Eureka con los 5 servicios registrados. Explicar: la app solo habla con el API Gateway (8080); cada microservicio tiene su schema en Oracle y sus tablas las crea Flyway.
+2. **(0:40–1:40) Registro y login con JWT.** Crear cuenta (mostrar validaciones y el error "Ya existe una cuenta con ese correo"). En Logcat mostrar la respuesta con el `token`. Explicar BCrypt en `UsuarioService` y que el gateway valida el token (`JwtFiltro`).
+3. **(1:40–2:40) Despensa y motor de recomendación.** Marcar ingredientes, guardar ⭐ frecuentes (Room). Ver recetas compatibles: el % lo calcula el backend (`POST /api/recetas/recomendar`, `MotorRecomendacion`).
+4. **(2:40–3:20) Detalle de receta.** ✓/✗ ingredientes, pasos, producto Our Sour faltante → "Añadir al carro".
+5. **(3:20–4:40) Compra.** Carro (cantidades, envío gratis sobre $50.000) → Despacho → Resumen → Pago sandbox (primero tarjeta `...0000` rechazada, luego `4242...`) → Pedido confirmado → Mis pedidos. Mostrar que el stock bajó en el catálogo (el backend lo descuenta).
+6. **(4:40–5:20) Base de datos local.** Cerrar y reabrir la app: sigue la sesión (token en la tabla `sesion`), el carro, los frecuentes y los pedidos. Mostrarlo en App Inspection.
+7. **(5:20–5:50) QR.** Escanear un QR de producto, de receta y de ingrediente.
+8. **(5:50–6:50) Administrador.** Cerrar sesión → Acceso administrador → crear/editar/eliminar una receta o producto → Métricas (ingredientes más buscados, combinaciones, recetas más consultadas, búsquedas por día). Mencionar que un consumidor recibe 403 en esas rutas.
+9. **(6:50–7:00) Cierre:** pruebas unitarias (backend `./mvnw test`, app `ReglasAppTest`) y APK release firmado.
 
 ## Preguntas que pueden hacer en la demo en vivo (dónde está cada cosa)
 
