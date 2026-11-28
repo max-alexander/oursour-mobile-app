@@ -39,7 +39,7 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.PUT, "/api/pedidos/*/estado").hasRole(ADMIN)
 						// Explorar catálogo y recetas: también los invitados (sin token)
 						.requestMatchers(HttpMethod.GET, "/api/catalogo/**", "/api/recetas/**").permitAll()
-						.requestMatchers(HttpMethod.POST, "/api/recetas/recomendar", "/api/recetas/busquedas").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/recetas/recomendar").permitAll()
 						// Crear, editar y eliminar del catálogo y recetas: solo administrador
 						.requestMatchers("/api/catalogo/**", "/api/recetas/**").hasRole(ADMIN)
 						// Pedidos: cualquier usuario con sesión iniciada

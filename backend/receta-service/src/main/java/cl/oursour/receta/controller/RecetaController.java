@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import cl.oursour.receta.dto.EventoRequest;
 import cl.oursour.receta.dto.Metricas;
 import cl.oursour.receta.dto.RecetaRecomendada;
 import cl.oursour.receta.dto.RecomendarRequest;
@@ -49,17 +48,17 @@ public class RecetaController {
 		return motorRecomendacion.recomendar(request.ingredientes());
 	}
 
-	// POST /api/recetas/busquedas  {"valor": "gin"}
-	@PostMapping("/busquedas")
-	@ResponseStatus(HttpStatus.CREATED)
-	public void registrarBusqueda(@Valid @RequestBody EventoRequest request) {
-		metricaService.registrarBusqueda(request.valor());
-	}
-
 	// Solo ADMINISTRADOR (lo controla el api-gateway)
 	@GetMapping("/metricas")
 	public Metricas metricas() {
 		return metricaService.obtener();
+	}
+
+	// Solo ADMINISTRADOR: borra los eventos para reiniciar las métricas
+	@DeleteMapping("/metricas")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void reiniciarMetricas() {
+		metricaService.reiniciar();
 	}
 
 	@PostMapping

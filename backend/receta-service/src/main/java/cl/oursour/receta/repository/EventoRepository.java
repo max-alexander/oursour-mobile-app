@@ -1,5 +1,6 @@
 package cl.oursour.receta.repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.domain.Pageable;
@@ -20,4 +21,8 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
 			ORDER BY COUNT(e) DESC
 			""")
 	List<ConteoMetrica> contarPorTipo(String tipo, Pageable pageable);
+
+	long countByTipo(String tipo);
+
+	List<Evento> findByTipoAndFechaAfter(String tipo, LocalDateTime desde);
 }

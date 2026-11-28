@@ -50,5 +50,11 @@ class RecetaServiceApplicationTests {
 		assertFalse(metricas.ingredientes().isEmpty());
 		assertEquals("1,10,60,62,63", metricas.combinaciones().get(0).valor());
 		assertEquals("Pisco Sour Tradicional", metricas.recetas().get(0).valor());
+		assertEquals(1, metricas.totalBusquedas());
+		assertEquals(7, metricas.busquedasPorDia().size());
+		assertEquals(1, metricas.busquedasPorDia().get(6).total()); // hoy
+
+		metricaService.reiniciar();
+		assertEquals(0, metricaService.obtener().totalBusquedas());
 	}
 }
