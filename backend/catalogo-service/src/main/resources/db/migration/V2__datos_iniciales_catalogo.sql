@@ -1,0 +1,44 @@
+-- Datos ficticios iniciales (los mismos que tenía la app en CatalogoRepository)
+
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (1, 'Our Sour Limón', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (2, 'Our Sour Maracuyá', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (3, 'Our Sour Mango', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (4, 'Our Sour Frutilla', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (5, 'Our Sour Mojito', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (6, 'Our Sour Jengibre', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (7, 'Our Sour Pomelo', 'OUR_SOUR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (10, 'Pisco', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (11, 'Gin', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (12, 'Vodka', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (13, 'Ron blanco', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (14, 'Tequila', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (15, 'Whisky', 'DESTILADO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (20, 'Triple Sec', 'LICOR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (21, 'Licor de café', 'LICOR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (22, 'Vermut rojo', 'LICOR');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (30, 'Limón', 'FRUTA');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (31, 'Naranja', 'FRUTA');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (32, 'Menta', 'FRUTA');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (33, 'Piña', 'FRUTA');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (34, 'Frutilla', 'FRUTA');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (40, 'Jugo de limón', 'JUGO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (41, 'Jugo de naranja', 'JUGO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (42, 'Jugo de piña', 'JUGO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (43, 'Jugo de arándano', 'JUGO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (50, 'Agua tónica', 'MIXER');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (51, 'Soda', 'MIXER');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (52, 'Ginger ale', 'MIXER');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (53, 'Bebida cola', 'MIXER');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (60, 'Hielo', 'OTRO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (61, 'Azúcar', 'OTRO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (62, 'Clara de huevo', 'OTRO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (63, 'Amargo de angostura', 'OTRO');
+INSERT INTO ingredientes (id, nombre, categoria) VALUES (64, 'Sal', 'OTRO');
+
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (1, 'Our Sour Limón', 'Base en polvo sabor limón de pica, lista para sours y margaritas. Rinde 10 tragos.', 7990, 25, 1);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (2, 'Our Sour Maracuyá', 'Base en polvo de maracuyá natural, ideal para sours tropicales y limonadas.', 8490, 18, 2);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (3, 'Our Sour Mango', 'Base en polvo de mango, perfecta para daiquiris y mocktails frutales.', 8490, 12, 3);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (4, 'Our Sour Frutilla', 'Base en polvo de frutilla, para daiquiris, fizz y tragos dulces.', 8490, 20, 4);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (5, 'Our Sour Mojito', 'Mezcla de menta y limón lista para mojitos con o sin alcohol.', 7990, 30, 5);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (6, 'Our Sour Jengibre', 'Base de jengibre y limón para mules y bebidas refrescantes.', 8990, 15, 6);
+INSERT INTO productos (id, nombre, descripcion, precio, stock, ingrediente_id) VALUES (7, 'Our Sour Pomelo', 'Base de pomelo rosado para palomas y tónicas cítricas.', 8990, 10, 7);
