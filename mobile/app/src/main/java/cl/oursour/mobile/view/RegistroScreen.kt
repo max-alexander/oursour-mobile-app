@@ -95,9 +95,10 @@ fun RegistroScreen(
 
             Button(
                 onClick = { registroViewModel.registrar(onRegistroExitoso) },
+                enabled = !registroViewModel.cargando,
                 modifier = Modifier.padding(top = 12.dp).fillMaxWidth()
             ) {
-                Text(text = "Crear cuenta")
+                Text(text = if (registroViewModel.cargando) "Creando cuenta..." else "Crear cuenta")
             }
         }
     }

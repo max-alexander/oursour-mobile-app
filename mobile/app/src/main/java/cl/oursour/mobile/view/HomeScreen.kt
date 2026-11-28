@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.oursour.mobile.data.repository.SesionUsuario
+import cl.oursour.mobile.view.components.AvisoSinConexion
 import cl.oursour.mobile.view.components.CarritoBoton
 import cl.oursour.mobile.view.components.OurSourTopBar
 
@@ -84,6 +85,7 @@ fun HomeScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
         ) {
+            AvisoSinConexion(modifier = Modifier.padding(bottom = 12.dp))
             Text("Hola, $nombre 👋", style = MaterialTheme.typography.headlineSmall)
             Text(
                 "¿Qué vamos a preparar hoy?",
@@ -135,7 +137,7 @@ fun HomeScreen(
             if (SesionUsuario.esInvitado) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "Estás navegando como invitado. Crea una cuenta para guardar tus pedidos con tu correo.",
+                    "Estás navegando como invitado. Crea una cuenta para poder comprar y ver tus pedidos.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

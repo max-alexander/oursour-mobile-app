@@ -8,8 +8,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
 import cl.oursour.mobile.data.local.entity.SesionEntity
-import cl.oursour.mobile.data.repository.UsuarioRepository
+import cl.oursour.mobile.data.remote.ApiClient
 import cl.oursour.mobile.data.repository.SesionUsuario
+import cl.oursour.mobile.data.repository.UsuarioRepository
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,10 +22,6 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private val usuarioRepository: UsuarioRepository
     private val sesionDao = AppDatabase.obtener(application).sesionDao()
 
-    // Cuenta de administrador de prueba (en la Unidad 3 la validará el backend con JWT y roles)
-    private val adminValido = Usuario("Equipo Our Sour", "admin@oursour.cl", Rol.ADMINISTRADOR)
-    private val passAdmin = "admin123"
-
     // ESTADOS DE PANTALLA
     var email by mutableStateOf("")
         private set
@@ -32,13 +29,18 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     var password by mutableStateOf("")
         private set
 
-    // Controla si se muestra el mensaje "Credenciales inválidas"
-    var textoVisible by mutableStateOf(false)
+    // Mensaje de error que se muestra bajo el botón (null = no se muestra nada)
+    var mensajeError by mutableStateOf<String?>(null)
+        private set
+
+    // true mientras se espera la respuesta del backend
+    var cargando by mutableStateOf(false)
+        private set
 
     // El guion bajo indica que es privada: solo el ViewModel la modifica.
-    // La pantalla se entera a través de loginCorrecto, que refleja su valor (asStateFlow).
-    private val _loginCorrecto = MutableStateFlow(false)
-    val loginCorrecto = _loginCorrecto.asStateFlow()
+    // La pantalla se entera con qué rol se ingresó a través de rolIngresado (asStateFlow).
+    private val _rolIngresado = MutableStateFlow<Rol?>(null)
+    val rolIngresado = _rolIngresado.asStateFlow()
 
     // Al crearse el ViewModel se le entrega al repositorio el DAO que sale de la base de datos
     init {
@@ -48,49 +50,44 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     fun cambiarEmail(nuevoEmail: String) {
         email = nuevoEmail.trim()
+        mensajeError = null
     }
 
     fun cambiarPassword(nuevaPassword: String) {
         password = nuevaPassword
+        mensajeError = null
     }
 
-    // Valida las credenciales contra el usuario en duro (admin).
-    // Un solo return, como sugiere la buena práctica.
-    fun login(): Boolean {
-        var validador = false
-        if (email.equals(adminValido.email, ignoreCase = true) && password == passAdmin) {
-            SesionUsuario.iniciar(adminValido)
-            guardarSesion(adminValido)
-            validador = true
+    // Envía el correo y la contraseña al backend. Si son correctos, el backend responde
+    // con el token JWT y el rol del usuario (CONSUMIDOR o ADMINISTRADOR).
+    fun login(modoAdmin: Boolean) {
+        if (email.isBlank() || password.isBlank()) {
+            mensajeError = "Ingresa tu correo y contraseña"
+            return
         }
-        return validador
-    }
+        cargando = true
 
-    // Valida a los clientes registrados en la base de datos local (Room).
-    // Las funciones del repositorio son suspend, por eso se lanzan con viewModelScope.launch.
-    fun loginConsumidor() {
         viewModelScope.launch {
             try {
-                // El repositorio llama a la consulta del DAO: devuelve el usuario solo si el correo y la contraseña coinciden
-                val usuario = usuarioRepository.login(email.lowercase(), password)
-                if (usuario != null) {
-                    val consumidor = Usuario(usuario.nombre, usuario.email, Rol.CONSUMIDOR)
-                    SesionUsuario.iniciar(consumidor)
-                    guardarSesion(consumidor)
-                    _loginCorrecto.value = true
+                val respuesta = usuarioRepository.loginEnServidor(email.lowercase(), password)
+                val rol = Rol.valueOf(respuesta.rol)
+
+                if (modoAdmin && rol != Rol.ADMINISTRADOR) {
+                    mensajeError = "Esta cuenta no es de administrador"
                 } else {
-                    textoVisible = true
+                    SesionUsuario.iniciar(Usuario(respuesta.nombre, respuesta.email, rol), respuesta.token)
+                    // "Marquita" de sesión en la base de datos local, con el token
+                    sesionDao.guardar(SesionEntity(email = respuesta.email, nombre = respuesta.nombre, rol = rol.name, token = respuesta.token))
+                    usuarioRepository.guardarCopiaLocal(respuesta)
+                    println("MQ login correcto: ${respuesta.email} (${respuesta.rol})")
+                    _rolIngresado.value = rol
                 }
             } catch (e: Exception) {
-                textoVisible = true
+                // 401 -> "Credenciales inválidas" (mensaje que envía el backend)
+                mensajeError = ApiClient.mensajeDeError(e)
+                println("MQ error en login: ${e.message}")
             }
-        }
-    }
-
-    // Guarda la "marquita" en la base de datos local para no pedir login al volver a abrir la app
-    private fun guardarSesion(usuario: Usuario) {
-        viewModelScope.launch {
-            sesionDao.guardar(SesionEntity(email = usuario.email, nombre = usuario.nombre, rol = usuario.rol.name))
+            cargando = false
         }
     }
 }

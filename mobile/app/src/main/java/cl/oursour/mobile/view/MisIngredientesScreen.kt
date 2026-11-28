@@ -68,7 +68,6 @@ fun MisIngredientesScreen(
                             icono = Icons.Filled.Search,
                             onClick = {
                                 val ids = frecuentes.map { it.ingredienteId }
-                                despensaViewModel.registrarBusqueda(ids)
                                 onBuscarRecetas(ids)
                             }
                         )

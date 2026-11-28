@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.LoginViewModel
 
@@ -39,9 +40,13 @@ fun LoginScreen(
     loginViewModel: LoginViewModel = viewModel()
 ) {
     // La pantalla se entera del resultado del login por la variable pública del ViewModel
-    val loginCorrecto by loginViewModel.loginCorrecto.collectAsState()
-    LaunchedEffect(loginCorrecto) {
-        if (loginCorrecto) onLoginConsumidor()
+    val rolIngresado by loginViewModel.rolIngresado.collectAsState()
+    LaunchedEffect(rolIngresado) {
+        when (rolIngresado) {
+            Rol.ADMINISTRADOR -> onLoginAdmin()
+            Rol.CONSUMIDOR -> onLoginConsumidor()
+            else -> {} // todavía no inicia sesión
+        }
     }
 
     Scaffold(
@@ -81,28 +86,20 @@ fun LoginScreen(
             )
 
             Button(
-                onClick = {
-                    // En cada intento el mensaje parte oculto
-                    loginViewModel.textoVisible = false
-                    val validador = loginViewModel.login()
-                    if (validador) {
-                        onLoginAdmin()
-                    } else {
-                        // Si no es el admin, se busca entre los clientes registrados;
-                        // si tampoco existe, el ViewModel muestra el mensaje
-                        loginViewModel.loginConsumidor()
-                    }
-                },
+                // El ViewModel valida las credenciales con el backend (POST /api/auth/login)
+                onClick = { loginViewModel.login(modoAdmin) },
+                enabled = !loginViewModel.cargando,
                 modifier = Modifier.padding(top = 12.dp).fillMaxWidth().height(50.dp),
                 shape = RoundedCornerShape(5.dp)
             ) {
-                Text(text = "Ingresar")
+                Text(text = if (loginViewModel.cargando) "Ingresando..." else "Ingresar")
             }
 
-            if (loginViewModel.textoVisible) {
+            // Mensaje que entrega el backend o el ViewModel (ej: "Credenciales inválidas")
+            loginViewModel.mensajeError?.let {
                 Spacer(modifier = Modifier.height(15.dp))
                 Text(
-                    text = "Credenciales inválidas",
+                    text = it,
                     color = MaterialTheme.colorScheme.error
                 )
             }

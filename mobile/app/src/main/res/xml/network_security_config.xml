@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Permite HTTP sin TLS solo hacia el backend local (emulador) -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">10.0.2.2</domain>
-    </domain-config>
+    <!-- El backend corre en el PC sin HTTPS (http://10.0.2.2:8080 o la IP de la red local),
+         por eso se permite tráfico HTTP. En producción se usaría HTTPS. -->
+    <base-config cleartextTrafficPermitted="true" />
 </network-security-config>

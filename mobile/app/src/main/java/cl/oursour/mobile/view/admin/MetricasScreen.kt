@@ -56,6 +56,7 @@ fun MetricasScreen(
     val recetas by metricasViewModel.recetasTop.collectAsState(initial = emptyList())
     val combinaciones by metricasViewModel.combinacionesTop.collectAsState(initial = emptyList())
     val porDia by metricasViewModel.busquedasPorDia.collectAsState(initial = emptyList())
+    val error by metricasViewModel.error.collectAsState()
     var confirmarReinicio by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -67,6 +68,16 @@ fun MetricasScreen(
             })
         }
     ) { padding ->
+        if (error != null) {
+            EstadoVacio(
+                icono = Icons.Filled.BarChart,
+                titulo = "No se pudieron cargar las métricas",
+                mensaje = error ?: "",
+                modifier = Modifier.padding(padding)
+            )
+            return@Scaffold
+        }
+
         if (total == 0 && recetas.isEmpty()) {
             EstadoVacio(
                 icono = Icons.Filled.BarChart,
@@ -120,7 +131,7 @@ fun MetricasScreen(
         AlertDialog(
             onDismissRequest = { confirmarReinicio = false },
             title = { Text("Reiniciar métricas") },
-            text = { Text("Se borrarán todos los eventos de búsqueda guardados en el dispositivo.") },
+            text = { Text("Se borrarán en el servidor todos los eventos de búsqueda de todos los usuarios.") },
             confirmButton = {
                 TextButton(onClick = {
                     metricasViewModel.reiniciarMetricas()
