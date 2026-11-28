@@ -32,7 +32,7 @@ object ApiClient {
             }
         )
         .connectTimeout(10, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
         .build()
 
     val api: ApiService = Retrofit.Builder()
