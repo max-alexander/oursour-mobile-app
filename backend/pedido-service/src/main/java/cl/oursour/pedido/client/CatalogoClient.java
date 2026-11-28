@@ -1,5 +1,6 @@
 package cl.oursour.pedido.client;
 
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -14,7 +15,7 @@ public class CatalogoClient {
 
 	private final RestClient restClient;
 
-	public CatalogoClient(RestClient.Builder builder) {
+	public CatalogoClient(@LoadBalanced RestClient.Builder builder) {
 		this.restClient = builder.baseUrl("http://catalogo-service").build();
 	}
 
