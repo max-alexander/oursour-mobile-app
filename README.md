@@ -49,7 +49,7 @@ Cada servicio se configura con variables de entorno (defaults en su `application
 | `JWT_SECRET`  | clave de desarrollo (debe ser igual en `usuario-service` y `api-gateway`) |
 
 Las tablas y los datos ficticios iniciales los crea **Flyway** (`<servicio>/src/main/resources/db/migration`).
-El script `backend/db/init/01_schemas.sql` solo corre al crear el volumen; si el volumen es de una versión anterior
+El script `backend/db/init/01_schemas.sql` solo corre al crear el volumen (`oursour3_oracle-data`); si el volumen es de una versión anterior
 (error `Migration checksum mismatch`): `docker compose down -v` (borra los datos de Oracle).
 
 ### Arquitectura de cada servicio

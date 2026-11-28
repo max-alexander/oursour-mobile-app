@@ -1,3 +1,6 @@
+# "name" fija el nombre del proyecto: el volumen se llama oursour3_oracle-data
+name: oursour3
+
 services:
   oracle:
     image: gvenzl/oracle-free:23-slim
