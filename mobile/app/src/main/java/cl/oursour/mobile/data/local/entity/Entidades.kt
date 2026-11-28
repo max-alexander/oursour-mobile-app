@@ -5,7 +5,8 @@ import androidx.room.PrimaryKey
 
 // Cada @Entity es una tabla de la base de datos SQLite local
 
-// Usuarios registrados en el dispositivo (mientras no exista conexión al backend)
+// Copia local de los usuarios que iniciaron sesión en este dispositivo.
+// La contraseña real solo la guarda el backend (cifrada con BCrypt), aquí queda vacía.
 // @Entity convierte la clase en la tabla "usuarios"; @PrimaryKey marca la llave primaria (el correo)
 @Entity(tableName = "usuarios")
 data class UsuarioEntity(
@@ -15,13 +16,15 @@ data class UsuarioEntity(
 )
 
 // "Marquita" de sesión iniciada: si existe esta fila, la app abre directo en el home.
+// Guarda el token JWT para seguir usando el backend sin volver a hacer login.
 // Siempre hay como máximo una fila (id = 1); al cerrar sesión se borra.
 @Entity(tableName = "sesion")
 data class SesionEntity(
     @PrimaryKey val id: Int = 1,
     val email: String,
     val nombre: String,
-    val rol: String // CONSUMIDOR o ADMINISTRADOR
+    val rol: String, // CONSUMIDOR o ADMINISTRADOR
+    val token: String
 )
 
 // Ingredientes que el usuario guarda como frecuentes para seleccionarlos rápido
@@ -41,10 +44,11 @@ data class CarritoItemEntity(
     val cantidad: Int
 )
 
-// Pedidos confirmados después del pago simulado
+// Copia local de los pedidos del usuario (el pedido real se crea en el backend).
+// El id es el mismo que entrega pedido-service.
 @Entity(tableName = "pedidos")
 data class PedidoEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @PrimaryKey val id: Int,
     val usuarioEmail: String,
     val fecha: Long,
     val detalle: String, // Ej: "2 x Our Sour Limón;1 x Our Sour Mango"
@@ -56,24 +60,7 @@ data class PedidoEntity(
     val estado: String
 )
 
-// Registro de búsquedas y consultas, usado en las métricas del administrador
-@Entity(tableName = "eventos_busqueda")
-data class EventoBusquedaEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val tipo: String, // BUSQUEDA, INGREDIENTE, COMBINACION o RECETA
-    val valor: String,
-    val fecha: Long
-)
-
-// Valores posibles de la columna "tipo" de eventos_busqueda
-object TipoEvento {
-    const val BUSQUEDA = "BUSQUEDA"
-    const val INGREDIENTE = "INGREDIENTE"
-    const val COMBINACION = "COMBINACION"
-    const val RECETA = "RECETA"
-}
-
-// Resultado de las consultas agrupadas (no es una tabla)
+// Una fila de las métricas: el valor y cuántas veces aparece (no es una tabla)
 data class ConteoMetrica(
     val valor: String,
     val total: Int

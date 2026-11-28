@@ -3,3 +3,15 @@
 *.iml
 .env
 target/
+
+# Android / Gradle
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# Firma del APK release (no se sube a GitHub)
+*.jks
+*.keystore
+keystore.properties

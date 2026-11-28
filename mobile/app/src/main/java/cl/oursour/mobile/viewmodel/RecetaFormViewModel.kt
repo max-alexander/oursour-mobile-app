@@ -5,10 +5,13 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import cl.oursour.mobile.data.remote.ApiClient
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import cl.oursour.mobile.model.Receta
 import cl.oursour.mobile.model.RecetaIngrediente
 import cl.oursour.mobile.model.TipoReceta
+import kotlinx.coroutines.launch
 
 // Formulario para crear (id = 0) o editar una receta desde el panel de administración
 class RecetaFormViewModel : ViewModel() {
@@ -27,6 +30,8 @@ class RecetaFormViewModel : ViewModel() {
     var productoId by mutableStateOf<Int?>(null)
         private set
     var error by mutableStateOf<String?>(null)
+        private set
+    var guardando by mutableStateOf(false)
         private set
 
     // ingredienteId -> cantidad. Si el id está en el mapa, el ingrediente está seleccionado.
@@ -72,6 +77,7 @@ class RecetaFormViewModel : ViewModel() {
         val listaPasos = pasos.lines().map { it.trim() }.filter { it.isNotEmpty() }
         error = when {
             titulo.isBlank() -> "El título es obligatorio"
+            descripcion.isBlank() -> "La descripción es obligatoria"
             cantidades.size < 2 -> "Selecciona al menos 2 ingredientes"
             cantidades.values.any { it.isBlank() } -> "Indica la cantidad de cada ingrediente"
             listaPasos.isEmpty() -> "Agrega al menos un paso de preparación"
@@ -80,17 +86,26 @@ class RecetaFormViewModel : ViewModel() {
         }
         if (error != null) return
 
-        CatalogoRepository.guardarReceta(
-            Receta(
-                id = recetaId,
-                titulo = titulo.trim(),
-                tipo = tipo,
-                descripcion = descripcion.trim(),
-                ingredientes = cantidades.map { RecetaIngrediente(it.key, it.value.trim()) },
-                pasos = listaPasos,
-                productoId = productoId!!
-            )
+        val receta = Receta(
+            id = recetaId,
+            titulo = titulo.trim(),
+            tipo = tipo,
+            descripcion = descripcion.trim(),
+            ingredientes = cantidades.map { RecetaIngrediente(it.key, it.value.trim()) },
+            pasos = listaPasos,
+            productoId = productoId!!
         )
-        onExito()
+
+        // POST (nueva) o PUT (editar) a /api/recetas
+        guardando = true
+        viewModelScope.launch {
+            try {
+                CatalogoRepository.guardarReceta(receta)
+                onExito()
+            } catch (e: Exception) {
+                error = ApiClient.mensajeDeError(e)
+            }
+            guardando = false
+        }
     }
 }

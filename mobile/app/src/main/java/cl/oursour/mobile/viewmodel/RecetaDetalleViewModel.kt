@@ -7,8 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
-import cl.oursour.mobile.data.local.entity.EventoBusquedaEntity
-import cl.oursour.mobile.data.local.entity.TipoEvento
+import cl.oursour.mobile.data.remote.ApiClient
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import cl.oursour.mobile.model.Producto
 import cl.oursour.mobile.model.Receta
@@ -18,7 +17,6 @@ import kotlinx.coroutines.launch
 class RecetaDetalleViewModel(application: Application) : AndroidViewModel(application) {
 
     private val frecuenteDao = AppDatabase.obtener(application).ingredienteFrecuenteDao()
-    private val eventoDao = AppDatabase.obtener(application).eventoBusquedaDao()
 
     var receta by mutableStateOf<Receta?>(null)
         private set
@@ -32,17 +30,20 @@ class RecetaDetalleViewModel(application: Application) : AndroidViewModel(applic
     fun cargar(recetaId: Int, seleccionados: Set<Int>) {
         if (cargada) return
         cargada = true
+        // Primero se muestra la copia que ya se descargó, para que la pantalla aparezca al tiro
         receta = CatalogoRepository.buscarReceta(recetaId)
 
         viewModelScope.launch {
-            // Si no viene una selección (ej: desde un QR), se usan los ingredientes frecuentes
+            // Si no viene una selección (ej: desde un QR), se usan los ingredientes frecuentes (Room)
             disponibles = seleccionados.ifEmpty {
                 frecuenteDao.obtenerTodos().first().map { it.ingredienteId }.toSet()
             }
-            receta?.let {
-                eventoDao.insertar(
-                    listOf(EventoBusquedaEntity(tipo = TipoEvento.RECETA, valor = it.titulo, fecha = System.currentTimeMillis()))
-                )
+            // GET /api/recetas/{id}: trae la versión más reciente y el backend
+            // la cuenta como "receta consultada" para las métricas
+            try {
+                receta = ApiClient.api.verReceta(recetaId)
+            } catch (e: Exception) {
+                println("MQ no se pudo consultar la receta: ${ApiClient.mensajeDeError(e)}")
             }
         }
     }
