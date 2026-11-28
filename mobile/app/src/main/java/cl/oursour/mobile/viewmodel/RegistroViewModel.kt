@@ -89,8 +89,10 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
                 SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
                 // "Marquita" de sesión iniciada en la base de datos local
                 sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
+                println("MQ usuario almacenado: $correo")
                 onExito()
             } catch (e: Exception) {
+                println("MQ error al almacenar usuario: ${e.message}")
                 error = "No se pudo crear la cuenta, intenta de nuevo"
             }
         }
