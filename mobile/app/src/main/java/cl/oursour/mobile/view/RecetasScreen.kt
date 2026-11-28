@@ -28,6 +28,9 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -79,7 +82,17 @@ fun RecetasScreen(
                 }
             }
 
-            if (recetas.isEmpty()) {
+            if (recetasViewModel.cargando) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            } else if (recetasViewModel.error != null) {
+                EstadoVacio(
+                    icono = Icons.Filled.CloudOff,
+                    titulo = "Sin conexión",
+                    mensaje = recetasViewModel.error ?: ""
+                )
+            } else if (recetas.isEmpty()) {
                 EstadoVacio(
                     icono = Icons.Filled.SearchOff,
                     titulo = "Sin recetas compatibles",

@@ -8,9 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
-import cl.oursour.mobile.data.local.entity.EventoBusquedaEntity
 import cl.oursour.mobile.data.local.entity.IngredienteFrecuenteEntity
-import cl.oursour.mobile.data.local.entity.TipoEvento
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import cl.oursour.mobile.model.CategoriaIngrediente
 import cl.oursour.mobile.model.Ingrediente
@@ -21,7 +19,6 @@ import kotlinx.coroutines.launch
 class DespensaViewModel(application: Application) : AndroidViewModel(application) {
 
     private val frecuenteDao = AppDatabase.obtener(application).ingredienteFrecuenteDao()
-    private val eventoDao = AppDatabase.obtener(application).eventoBusquedaDao()
 
     // Ingredientes frecuentes guardados en Room
     val frecuentes: Flow<List<IngredienteFrecuenteEntity>> = frecuenteDao.obtenerTodos()
@@ -82,19 +79,5 @@ class DespensaViewModel(application: Application) : AndroidViewModel(application
 
     fun eliminarTodosLosFrecuentes() {
         viewModelScope.launch { frecuenteDao.eliminarTodos() }
-    }
-
-    // Guarda la búsqueda en Room para las métricas del administrador
-    fun registrarBusqueda(ids: List<Int>) {
-        val nombres = ids.mapNotNull { CatalogoRepository.buscarIngrediente(it)?.nombre }.sorted()
-        val ahora = System.currentTimeMillis()
-
-        val eventos = mutableListOf(EventoBusquedaEntity(tipo = TipoEvento.BUSQUEDA, valor = "${ids.size}", fecha = ahora))
-        nombres.forEach { eventos.add(EventoBusquedaEntity(tipo = TipoEvento.INGREDIENTE, valor = it, fecha = ahora)) }
-        if (nombres.size >= 2) {
-            eventos.add(EventoBusquedaEntity(tipo = TipoEvento.COMBINACION, valor = nombres.joinToString(" + "), fecha = ahora))
-        }
-
-        viewModelScope.launch { eventoDao.insertar(eventos) }
     }
 }

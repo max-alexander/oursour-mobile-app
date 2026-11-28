@@ -52,6 +52,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cl.oursour.mobile.R
+import kotlinx.coroutines.launch
+import cl.oursour.mobile.data.repository.CatalogoRepository
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material.icons.filled.CloudOff
 import cl.oursour.mobile.model.TipoReceta
 import cl.oursour.mobile.viewmodel.CarritoViewModel
 import com.google.zxing.BarcodeFormat
@@ -284,4 +291,27 @@ fun ImagenProducto(productoId: Int, modifier: Modifier = Modifier, esquinas: Dp 
         contentScale = ContentScale.Crop,
         modifier = modifier.clip(RoundedCornerShape(esquinas))
     )
+}
+
+// Aviso que aparece si no se pudo descargar el catálogo del backend, con botón para reintentar
+@Composable
+fun AvisoSinConexion(modifier: Modifier = Modifier) {
+    val error = CatalogoRepository.error ?: return
+    val scope = rememberCoroutineScope()
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Filled.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
+            Spacer(Modifier.width(12.dp))
+            Text(error, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onErrorContainer)
+            TextButton(onClick = { scope.launch { CatalogoRepository.cargar() } }) {
+                Text("Reintentar")
+            }
+        }
+    }
 }

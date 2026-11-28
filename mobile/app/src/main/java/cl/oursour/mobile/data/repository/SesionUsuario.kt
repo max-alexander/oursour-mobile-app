@@ -6,11 +6,14 @@ import androidx.compose.runtime.setValue
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
 
-// Guarda en memoria quién está usando la app.
-// En la Unidad 3 aquí también se guardará el token JWT entregado por el backend.
+// Guarda en memoria quién está usando la app y su token JWT (entregado por el backend al hacer login).
+// ApiClient lee el token para enviarlo en cada petición.
 object SesionUsuario {
 
     var usuario by mutableStateOf<Usuario?>(null)
+        private set
+
+    var token: String? = null
         private set
 
     val esAdministrador: Boolean
@@ -23,15 +26,19 @@ object SesionUsuario {
     val emailActual: String
         get() = usuario?.email ?: "invitado"
 
-    fun iniciar(nuevoUsuario: Usuario) {
+    fun iniciar(nuevoUsuario: Usuario, nuevoToken: String) {
         usuario = nuevoUsuario
+        token = nuevoToken
     }
 
+    // El invitado no tiene token: puede ver recetas y productos, pero no comprar
     fun iniciarComoInvitado() {
         usuario = Usuario("Invitado", "invitado", Rol.INVITADO)
+        token = null
     }
 
     fun cerrar() {
         usuario = null
+        token = null
     }
 }

@@ -7,7 +7,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
-import cl.oursour.mobile.data.local.entity.PedidoEntity
+import cl.oursour.mobile.data.local.PedidoMapper
+import cl.oursour.mobile.data.remote.ApiClient
+import cl.oursour.mobile.data.remote.ItemRequest
+import cl.oursour.mobile.data.remote.PedidoRequest
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import cl.oursour.mobile.data.repository.SesionUsuario
 import cl.oursour.mobile.util.ReglasDespacho
@@ -132,8 +135,14 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
 
     // Simula la respuesta de una pasarela de pago sandbox.
     // Las tarjetas terminadas en 0000 son rechazadas para poder probar el caso de error.
+    // Si el pago se aprueba, el pedido se crea en el backend (pedido-service), que revisa el stock,
+    // usa el precio real del catálogo y calcula el despacho.
     fun pagar(onPedidoCreado: (Int) -> Unit) {
         if (!validarPago()) return
+        if (SesionUsuario.esInvitado) {
+            errorPago = "Inicia sesión o crea una cuenta para comprar"
+            return
+        }
         procesando = true
 
         viewModelScope.launch {
@@ -145,29 +154,26 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
                 return@launch
             }
 
-            val items = carritoDao.obtenerLista()
-            val subtotal = items.sumOf { it.precio * it.cantidad }
-            val despacho = costoDespacho(subtotal)
-
-            val pedidoId = pedidoDao.insertar(
-                PedidoEntity(
-                    usuarioEmail = SesionUsuario.emailActual,
-                    fecha = System.currentTimeMillis(),
-                    detalle = items.joinToString(";") { "${it.cantidad} x ${it.nombre}" },
-                    tipoEntrega = if (retiroEnTienda) "Retiro en tienda" else "Despacho a domicilio",
-                    direccion = textoEntrega(),
-                    subtotal = subtotal,
-                    despacho = despacho,
-                    total = subtotal + despacho,
-                    estado = "Solicitado"
+            try {
+                val items = carritoDao.obtenerLista()
+                val pedido = ApiClient.api.crearPedido(
+                    PedidoRequest(
+                        items = items.map { ItemRequest(it.productoId, it.cantidad) },
+                        retiroEnTienda = retiroEnTienda,
+                        direccion = textoEntrega()
+                    )
                 )
-            )
-
-            items.forEach { CatalogoRepository.descontarStock(it.productoId, it.cantidad) }
-            carritoDao.vaciar()
-            limpiarPago()
+                // Copia local del pedido en Room (se ve en "Mis pedidos" aunque no haya conexión)
+                pedidoDao.guardar(PedidoMapper.aEntidad(pedido))
+                carritoDao.vaciar()
+                CatalogoRepository.cargar() // el stock cambió en el backend
+                limpiarPago()
+                onPedidoCreado(pedido.id)
+            } catch (e: Exception) {
+                // Ej: "Stock insuficiente de Our Sour Mango" (409) o sin conexión
+                errorPago = ApiClient.mensajeDeError(e)
+            }
             procesando = false
-            onPedidoCreado(pedidoId.toInt())
         }
     }
 

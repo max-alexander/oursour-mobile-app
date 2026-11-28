@@ -69,7 +69,6 @@ fun DespensaScreen(
                         habilitado = seleccionados.isNotEmpty(),
                         onClick = {
                             val ids = seleccionados.toList()
-                            despensaViewModel.registrarBusqueda(ids)
                             onVerRecetas(ids)
                         }
                     )
