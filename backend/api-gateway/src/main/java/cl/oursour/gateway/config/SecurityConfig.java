@@ -1,5 +1,7 @@
 package cl.oursour.gateway.config;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -25,6 +27,8 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
+						// Página de error interna (si no, un 403 se transforma en 401)
+						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 						// Públicos: crear cuenta, iniciar sesión y estado del gateway
 						.requestMatchers("/api/auth/**", "/actuator/health").permitAll()
 						// Solo pedido-service descuenta stock (llamándolo directo, no por el gateway)
