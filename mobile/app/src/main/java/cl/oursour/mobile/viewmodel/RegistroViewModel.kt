@@ -9,9 +9,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.oursour.mobile.data.local.AppDatabase
 import cl.oursour.mobile.data.local.entity.SesionEntity
-import cl.oursour.mobile.data.local.entity.UsuarioEntity
-import cl.oursour.mobile.data.repository.UsuarioRepository
+import cl.oursour.mobile.data.remote.ApiClient
 import cl.oursour.mobile.data.repository.SesionUsuario
+import cl.oursour.mobile.data.repository.UsuarioRepository
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
 import kotlinx.coroutines.launch
@@ -34,6 +34,9 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
         private set
 
     var error by mutableStateOf<String?>(null)
+        private set
+
+    var cargando by mutableStateOf(false)
         private set
 
     init {
@@ -62,6 +65,7 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
     }
 
     // Devuelve un mensaje de error o null si el formulario es válido
+    // (el backend vuelve a validar lo mismo con @Valid)
     private fun validar(): String? {
         if (nombre.isBlank()) return "Ingresa tu nombre"
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) return "El correo no tiene un formato válido"
@@ -76,25 +80,24 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
             error = mensaje
             return
         }
+        cargando = true
 
         viewModelScope.launch {
             try {
-                val correo = email.lowercase()
-                if (usuarioRepository.buscarPorEmail(correo) != null) {
-                    error = "Ya existe una cuenta con ese correo"
-                    return@launch
-                }
-                // En la Unidad 3 el registro se hará en el backend (contraseña cifrada con BCrypt)
-                usuarioRepository.insertar(UsuarioEntity(correo, nombre.trim(), password))
-                SesionUsuario.iniciar(Usuario(nombre.trim(), correo, Rol.CONSUMIDOR))
+                // El backend crea la cuenta (contraseña cifrada con BCrypt) y responde con el token JWT.
+                // Si el correo ya existe responde 409 con el mensaje "Ya existe una cuenta con ese correo".
+                val respuesta = usuarioRepository.registrarEnServidor(nombre.trim(), email.lowercase(), password)
+                SesionUsuario.iniciar(Usuario(respuesta.nombre, respuesta.email, Rol.CONSUMIDOR), respuesta.token)
                 // "Marquita" de sesión iniciada en la base de datos local
-                sesionDao.guardar(SesionEntity(email = correo, nombre = nombre.trim(), rol = Rol.CONSUMIDOR.name))
-                println("MQ usuario almacenado: $correo")
+                sesionDao.guardar(SesionEntity(email = respuesta.email, nombre = respuesta.nombre, rol = Rol.CONSUMIDOR.name, token = respuesta.token))
+                usuarioRepository.guardarCopiaLocal(respuesta)
+                println("MQ usuario almacenado: ${respuesta.email}")
                 onExito()
             } catch (e: Exception) {
                 println("MQ error al almacenar usuario: ${e.message}")
-                error = "No se pudo crear la cuenta, intenta de nuevo"
+                error = ApiClient.mensajeDeError(e)
             }
+            cargando = false
         }
     }
 }

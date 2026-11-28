@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import cl.oursour.mobile.data.repository.SesionUsuario
+import cl.oursour.mobile.view.components.AvisoSinConexion
 import cl.oursour.mobile.view.components.OurSourTopBar
 
 // Pantalla 6 del wireframe: Panel administrador
@@ -58,6 +59,7 @@ fun AdminPanelScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
         ) {
+            AvisoSinConexion(modifier = Modifier.padding(bottom = 12.dp))
             Text("Hola, $nombre", style = MaterialTheme.typography.headlineSmall)
             Text(
                 "Catálogo actual: ${CatalogoRepository.recetas.size} recetas · " +
