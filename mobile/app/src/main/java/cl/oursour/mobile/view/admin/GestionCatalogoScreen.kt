@@ -68,10 +68,9 @@ fun GestionCatalogoScreen(
     val pestanas = listOf("Recetas", "Ingredientes", "Productos")
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Elemento que se está creando/editando en un diálogo (null = diálogo cerrado)
+    // null = diálogo cerrado
     var ingredienteEditando by remember { mutableStateOf<Ingrediente?>(null) }
     var productoEditando by remember { mutableStateOf<Producto?>(null) }
-    // Texto y acción del diálogo de confirmación de borrado
     var confirmarEliminar by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
 
     LaunchedEffect(adminViewModel.mensaje) {
@@ -220,7 +219,7 @@ private fun FilaCatalogo(titulo: String, detalle: String, onEditar: () -> Unit, 
     }
 }
 
-// onGuardar devuelve un mensaje de error, o null si se guardó bien
+// onGuardar devuelve el error o null si salió bien
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DialogoIngrediente(

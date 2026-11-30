@@ -15,25 +15,21 @@ import cl.oursour.mobile.model.Ingrediente
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-// Se usa en "Mi Despensa" y en "Mis ingredientes frecuentes"
 class DespensaViewModel(application: Application) : AndroidViewModel(application) {
 
     private val frecuenteDao = AppDatabase.obtener(application).ingredienteFrecuenteDao()
 
-    // Ingredientes frecuentes guardados en Room
     val frecuentes: Flow<List<IngredienteFrecuenteEntity>> = frecuenteDao.obtenerTodos()
 
     var busqueda by mutableStateOf("")
         private set
 
-    // Ids de los ingredientes marcados por el usuario
     val seleccionados = mutableStateListOf<Int>()
 
     fun cambiarBusqueda(texto: String) {
         busqueda = texto
     }
 
-    // Agrupa los ingredientes por categoría, aplicando el filtro de búsqueda
     fun ingredientesPorCategoria(): Map<CategoriaIngrediente, List<Ingrediente>> {
         val filtrados = CatalogoRepository.ingredientes.filter {
             it.nombre.contains(busqueda.trim(), ignoreCase = true)

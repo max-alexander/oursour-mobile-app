@@ -12,7 +12,6 @@ import cl.oursour.receta.model.Evento;
 
 public interface EventoRepository extends JpaRepository<Evento, Long> {
 
-	// SELECT valor, COUNT(*) FROM eventos WHERE tipo = ? GROUP BY valor ORDER BY COUNT(*) DESC
 	@Query("""
 			SELECT new cl.oursour.receta.dto.ConteoMetrica(e.valor, COUNT(e))
 			FROM Evento e

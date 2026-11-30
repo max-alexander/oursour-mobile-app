@@ -12,7 +12,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// @Entity: esta clase representa la tabla "usuarios" (creada por Flyway en V1)
 @Entity
 @Table(name = "usuarios")
 @Data
@@ -30,7 +29,7 @@ public class Usuario {
 	@Column(nullable = false, unique = true, length = 150)
 	private String email;
 
-	// Se guarda el hash BCrypt, nunca la contraseña en texto plano
+	// se guarda el hash, nunca la clave en texto plano
 	@Column(nullable = false, length = 100)
 	private String password;
 

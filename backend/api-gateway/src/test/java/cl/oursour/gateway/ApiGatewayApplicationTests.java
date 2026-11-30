@@ -19,7 +19,6 @@ import org.springframework.web.context.WebApplicationContext;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
-// Prueba las reglas de seguridad del gateway (sin llegar a los microservicios)
 @SpringBootTest
 class ApiGatewayApplicationTests {
 

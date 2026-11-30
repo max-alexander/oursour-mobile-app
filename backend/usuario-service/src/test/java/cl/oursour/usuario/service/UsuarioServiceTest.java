@@ -25,7 +25,6 @@ import cl.oursour.usuario.model.Rol;
 import cl.oursour.usuario.model.Usuario;
 import cl.oursour.usuario.repository.UsuarioRepository;
 
-// Pruebas unitarias: el repositorio es un "mock" (falso), así no se necesita base de datos
 class UsuarioServiceTest {
 
 	private UsuarioRepository repository;

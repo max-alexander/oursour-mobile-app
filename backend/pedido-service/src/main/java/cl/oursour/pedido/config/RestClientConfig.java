@@ -9,14 +9,14 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class RestClientConfig {
 
-	// @LoadBalanced: permite usar "http://catalogo-service" y Eureka resuelve la IP y el puerto
+	// @LoadBalanced para poder usar http://catalogo-service (eureka resuelve la ip)
 	@Bean
 	@LoadBalanced
 	RestClient.Builder loadBalancedRestClientBuilder() {
 		return RestClient.builder();
 	}
 
-	// Builder normal para el resto (lo usa el cliente de Eureka para registrarse en localhost:8761)
+	// el normal, lo usa el cliente de eureka para registrarse
 	@Bean
 	@Primary
 	RestClient.Builder restClientBuilder() {

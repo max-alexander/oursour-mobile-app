@@ -42,7 +42,7 @@ import cl.oursour.mobile.view.components.CarritoBoton
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.DespensaViewModel
 
-// Pantalla 2 del wireframe: Mi Despensa (selección de ingredientes disponibles)
+// Pantalla 2 del wireframe: Mi Despensa
 @Composable
 fun DespensaScreen(
     onVolver: () -> Unit,
@@ -92,7 +92,6 @@ fun DespensaScreen(
                 )
             }
 
-            // Accesos rápidos a los ingredientes frecuentes guardados en Room
             if (frecuentes.isNotEmpty()) {
                 item {
                     Row(

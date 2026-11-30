@@ -18,7 +18,6 @@ import cl.oursour.catalogo.service.CatalogoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-// GET: cualquier usuario con sesión · POST/PUT/DELETE: solo ADMINISTRADOR (lo controla el api-gateway)
 @RestController
 @RequestMapping("/api/catalogo/ingredientes")
 @RequiredArgsConstructor

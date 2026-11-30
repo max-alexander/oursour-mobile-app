@@ -9,7 +9,7 @@ import cl.oursour.usuario.model.Rol;
 import cl.oursour.usuario.model.Usuario;
 import cl.oursour.usuario.repository.UsuarioRepository;
 
-// Al iniciar el servicio crea el administrador de prueba si no existe (datos ficticios)
+// crea el admin de prueba si no existe
 @Configuration
 public class DatosIniciales {
 

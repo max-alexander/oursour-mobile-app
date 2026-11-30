@@ -11,9 +11,7 @@ import cl.oursour.mobile.model.Producto
 import cl.oursour.mobile.model.Receta
 import cl.oursour.mobile.model.RecetaRecomendada
 
-// Catálogo de ingredientes, productos y recetas que viene del backend (Retrofit).
-// Se guarda en listas "mutableStateListOf" para que las pantallas se actualicen solas
-// cuando llegan los datos o cuando el administrador crea, edita o elimina algo.
+// catálogo que viene del backend. mutableStateListOf para que las pantallas se actualicen solas
 object CatalogoRepository {
 
     private val api = ApiClient.api
@@ -22,11 +20,8 @@ object CatalogoRepository {
     val productos = mutableStateListOf<Producto>()
     val recetas = mutableStateListOf<Receta>()
 
-    // Mensaje si no se pudo descargar el catálogo (ej: backend apagado)
     var error by mutableStateOf<String?>(null)
         private set
-
-    // ---------- Descarga desde el backend ----------
 
     suspend fun cargar() {
         try {
@@ -45,8 +40,6 @@ object CatalogoRepository {
         }
     }
 
-    // ---------- Consultas (sobre lo que ya se descargó) ----------
-
     fun buscarIngrediente(id: Int): Ingrediente? = ingredientes.find { it.id == id }
 
     fun buscarProducto(id: Int): Producto? = productos.find { it.id == id }
@@ -56,9 +49,7 @@ object CatalogoRepository {
     fun recetasConProducto(productoId: Int): List<Receta> =
         recetas.filter { it.productoId == productoId }
 
-    // ---------- Motor de sugerencia de recetas ----------
-    // El cálculo lo hace el backend (receta-service). Aquí solo se cambian los ids
-    // de los ingredientes faltantes por los ingredientes completos para mostrarlos.
+    // motor: lo calcula receta-service, aquí solo cambio los ids faltantes por los ingredientes
     suspend fun recomendarRecetas(seleccionados: Set<Int>): List<RecetaRecomendada> {
         val respuesta = api.recomendar(RecomendarRequest(seleccionados.toList()))
         return respuesta.map { item ->
@@ -66,9 +57,7 @@ object CatalogoRepository {
         }
     }
 
-    // ---------- Gestión del catálogo (administrador) ----------
-    // id = 0 significa "nuevo": se crea con POST; si no, se actualiza con PUT.
-    // Después se reemplaza el elemento en la lista para que la pantalla se actualice.
+    // id = 0 -> POST (nuevo), si no PUT
 
     suspend fun guardarIngrediente(ingrediente: Ingrediente): Ingrediente {
         val guardado = if (ingrediente.id == 0) api.crearIngrediente(ingrediente)
@@ -106,7 +95,7 @@ object CatalogoRepository {
         recetas.removeAll { it.id == id }
     }
 
-    // Validaciones antes de eliminar (devuelven el motivo, o null si se puede)
+    // devuelven el motivo o null si se puede borrar
     fun motivoNoEliminarIngrediente(id: Int): String? {
         val usos = recetas.count { receta -> receta.ingredientes.any { it.ingredienteId == id } }
         if (usos > 0) return "No se puede eliminar: se usa en $usos receta(s)"
@@ -119,7 +108,6 @@ object CatalogoRepository {
         return if (usos > 0) "No se puede eliminar: está asociado a $usos receta(s)" else null
     }
 
-    // Si el elemento ya estaba en la lista lo reemplaza; si es nuevo lo agrega al final
     private fun <T> reemplazar(lista: MutableList<T>, elemento: T, esElMismo: (T) -> Boolean) {
         val indice = lista.indexOfFirst(esElMismo)
         if (indice >= 0) lista[indice] = elemento else lista.add(elemento)

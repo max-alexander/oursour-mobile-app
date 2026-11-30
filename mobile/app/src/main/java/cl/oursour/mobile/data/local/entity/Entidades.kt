@@ -3,11 +3,7 @@ package cl.oursour.mobile.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-// Cada @Entity es una tabla de la base de datos SQLite local
-
-// Copia local de los usuarios que iniciaron sesión en este dispositivo.
-// La contraseña real solo la guarda el backend (cifrada con BCrypt), aquí queda vacía.
-// @Entity convierte la clase en la tabla "usuarios"; @PrimaryKey marca la llave primaria (el correo)
+// copia local, la contraseña real solo la tiene el backend
 @Entity(tableName = "usuarios")
 data class UsuarioEntity(
     @PrimaryKey val email: String,
@@ -15,9 +11,8 @@ data class UsuarioEntity(
     val password: String
 )
 
-// "Marquita" de sesión iniciada: si existe esta fila, la app abre directo en el home.
-// Guarda el token JWT para seguir usando el backend sin volver a hacer login.
-// Siempre hay como máximo una fila (id = 1); al cerrar sesión se borra.
+// "marquita" de sesión: si existe la fila la app entra directo al home. guarda el token
+// siempre id = 1, al cerrar sesión se borra
 @Entity(tableName = "sesion")
 data class SesionEntity(
     @PrimaryKey val id: Int = 1,
@@ -27,7 +22,6 @@ data class SesionEntity(
     val token: String
 )
 
-// Ingredientes que el usuario guarda como frecuentes para seleccionarlos rápido
 @Entity(tableName = "ingredientes_frecuentes")
 data class IngredienteFrecuenteEntity(
     @PrimaryKey val ingredienteId: Int,
@@ -35,7 +29,6 @@ data class IngredienteFrecuenteEntity(
     val categoria: String
 )
 
-// Productos agregados al carro de compras
 @Entity(tableName = "carrito")
 data class CarritoItemEntity(
     @PrimaryKey val productoId: Int,
@@ -44,8 +37,7 @@ data class CarritoItemEntity(
     val cantidad: Int
 )
 
-// Copia local de los pedidos del usuario (el pedido real se crea en el backend).
-// El id es el mismo que entrega pedido-service.
+// copia local, el id es el mismo de pedido-service
 @Entity(tableName = "pedidos")
 data class PedidoEntity(
     @PrimaryKey val id: Int,
@@ -60,7 +52,7 @@ data class PedidoEntity(
     val estado: String
 )
 
-// Una fila de las métricas: el valor y cuántas veces aparece (no es una tabla)
+// esta no es tabla
 data class ConteoMetrica(
     val valor: String,
     val total: Int

@@ -36,7 +36,6 @@ import cl.oursour.mobile.view.components.BotonPrincipal
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.RecetaFormViewModel
 
-// Formulario para crear (recetaId = 0) o editar una receta
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RecetaFormScreen(

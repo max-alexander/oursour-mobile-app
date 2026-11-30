@@ -12,7 +12,6 @@ import cl.oursour.receta.model.Receta;
 import cl.oursour.receta.model.RecetaIngrediente;
 import cl.oursour.receta.model.TipoReceta;
 
-// Prueba unitaria del cálculo del motor (sin base de datos: no se usan los repositorios)
 class MotorRecomendacionTest {
 
 	private final MotorRecomendacion motor = new MotorRecomendacion(null, null);

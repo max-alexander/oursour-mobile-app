@@ -46,7 +46,7 @@ import cl.oursour.mobile.viewmodel.ResultadoQr
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 
-// Lectura de códigos QR con la cámara (librería ZXing)
+// lector QR con ZXing
 @Composable
 fun EscanerQrScreen(
     onVolver: () -> Unit,
@@ -57,17 +57,15 @@ fun EscanerQrScreen(
     var codigoManual by remember { mutableStateOf("") }
     var cancelado by remember { mutableStateOf(false) }
 
-    // Decide qué hacer según el contenido del QR
     fun manejarCodigo(contenido: String) {
         when (val resultado = escanerViewModel.procesarCodigo(contenido)) {
             is ResultadoQr.AbrirProducto -> onAbrirProducto(resultado.productoId)
             is ResultadoQr.AbrirReceta -> onAbrirReceta(resultado.recetaId)
-            else -> Unit // Se muestra el resultado en esta misma pantalla
+            else -> Unit
         }
     }
 
-    // Abre la cámara (CaptureActivity de ZXing) y recibe el texto leído.
-    // La librería solicita el permiso de cámara automáticamente.
+    // abre la cámara de ZXing (pide el permiso solo)
     val lanzadorEscaner = rememberLauncherForActivityResult(ScanContract()) { resultado ->
         if (resultado.contents == null) {
             cancelado = true
@@ -135,7 +133,6 @@ fun EscanerQrScreen(
                 )
             }
 
-            // Resultado del último escaneo que no navegó a otra pantalla
             when (val resultado = escanerViewModel.ultimoResultado) {
                 is ResultadoQr.IngredienteGuardado -> TarjetaResultado(
                     exito = true,
@@ -148,7 +145,7 @@ fun EscanerQrScreen(
                 else -> Unit
             }
 
-            // Alternativa para probar en el emulador sin cámara
+            // para probar en el emulador sin cámara
             Spacer(Modifier.height(32.dp))
             Text("¿Sin cámara? Ingresa el código", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))

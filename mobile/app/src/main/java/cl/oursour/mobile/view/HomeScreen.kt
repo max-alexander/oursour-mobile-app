@@ -52,7 +52,7 @@ fun HomeScreen(
     onCarrito: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
-    // remember: conserva el nombre mientras la pantalla sale al cerrar sesión
+    // remember para que no se borre el nombre al cerrar sesión
     val nombre = remember { SesionUsuario.usuario?.nombre ?: "Invitado" }
 
     Scaffold(
@@ -64,7 +64,6 @@ fun HomeScreen(
                 }
             })
         },
-        // Botón flotante para leer un código QR
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onEscanearQr,
@@ -75,7 +74,6 @@ fun HomeScreen(
                 Icon(Icons.Filled.QrCodeScanner, contentDescription = "Escanear código QR")
             }
         },
-        // Color de fondo de toda la pantalla (viene del tema)
         containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         Column(
@@ -93,7 +91,6 @@ fun HomeScreen(
             )
             Spacer(Modifier.height(20.dp))
 
-            // Tarjeta principal: el flujo más importante de la app
             Card(
                 onClick = onBuscarRecetas,
                 modifier = Modifier.fillMaxWidth(),
@@ -142,7 +139,7 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            // Espacio extra para que el botón flotante no tape el contenido
+            // espacio para que el botón flotante no tape
             Spacer(Modifier.height(88.dp))
         }
     }

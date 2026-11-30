@@ -40,7 +40,7 @@ fun AdminPanelScreen(
     onMetricas: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
-    // remember: conserva el nombre mientras la pantalla sale al cerrar sesión
+    // remember para que no se borre el nombre al cerrar sesión
     val nombre = remember { SesionUsuario.usuario?.nombre ?: "Administrador" }
 
     Scaffold(

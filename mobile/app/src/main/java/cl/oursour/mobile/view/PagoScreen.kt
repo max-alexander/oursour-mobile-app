@@ -41,7 +41,7 @@ import cl.oursour.mobile.view.components.BotonDorado
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.CheckoutViewModel
 
-// Pago simulado (sandbox). No se usan ni guardan datos reales de tarjetas.
+// pago simulado, no se guardan datos de tarjeta
 @Composable
 fun PagoScreen(
     checkoutViewModel: CheckoutViewModel,
@@ -79,7 +79,6 @@ fun PagoScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp)
         ) {
-            // Vista previa de la tarjeta
             Card(
                 modifier = Modifier.padding(bottom = 20.dp).fillMaxWidth().height(180.dp),
                 shape = RoundedCornerShape(20.dp),

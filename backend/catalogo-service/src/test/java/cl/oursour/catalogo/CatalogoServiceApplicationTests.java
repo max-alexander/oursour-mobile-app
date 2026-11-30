@@ -9,7 +9,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import cl.oursour.catalogo.repository.IngredienteRepository;
 import cl.oursour.catalogo.repository.ProductoRepository;
 
-// Levanta el servicio con H2 en memoria y corre las migraciones de Flyway
 @SpringBootTest
 class CatalogoServiceApplicationTests {
 

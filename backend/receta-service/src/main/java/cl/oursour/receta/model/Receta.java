@@ -48,14 +48,12 @@ public class Receta {
 	@Column(nullable = false, length = 300)
 	private String descripcion;
 
-	// Ingredientes con su cantidad -> tabla receta_ingredientes
 	@Valid
 	@NotEmpty(message = "La receta debe tener al menos un ingrediente")
 	@ElementCollection(fetch = FetchType.EAGER)
 	@CollectionTable(name = "receta_ingredientes", joinColumns = @JoinColumn(name = "receta_id"))
 	private List<RecetaIngrediente> ingredientes = new ArrayList<>();
 
-	// Pasos en orden -> tabla receta_pasos (la columna "orden" guarda la posición)
 	@NotEmpty(message = "La receta debe tener al menos un paso")
 	@ElementCollection(fetch = FetchType.EAGER)
 	@CollectionTable(name = "receta_pasos", joinColumns = @JoinColumn(name = "receta_id"))

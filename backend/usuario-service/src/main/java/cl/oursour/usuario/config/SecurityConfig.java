@@ -11,8 +11,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-	// Este servicio solo expone /api/auth (público). El token JWT se valida en el API Gateway,
-	// que es la única puerta de entrada desde la app.
+	// aquí solo está /api/auth, el token se valida en el gateway
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		return http
@@ -22,7 +21,7 @@ public class SecurityConfig {
 				.build();
 	}
 
-	// BCrypt: cifra las contraseñas con un "salt" aleatorio, no se pueden descifrar
+	// BCrypt usa salt, no se puede descifrar
 	@Bean
 	PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();

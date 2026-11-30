@@ -33,20 +33,16 @@ import cl.oursour.mobile.view.admin.RecetaFormScreen
 import cl.oursour.mobile.viewmodel.CheckoutViewModel
 import cl.oursour.mobile.viewmodel.SesionViewModel
 
-// Define todas las pantallas y cómo se navega entre ellas
 @Composable
 fun AppNavigation(navController: NavHostController = rememberNavController()) {
 
-    // Se crea aquí para que Despacho, Resumen y Pago compartan la MISMA instancia
+    // aquí para que despacho, resumen y pago usen el mismo
     val checkoutViewModel: CheckoutViewModel = viewModel()
 
-    // Revisa si quedó una sesión guardada en la base de datos local
     val sesionViewModel: SesionViewModel = viewModel()
 
-    // Mientras se consulta la base de datos no se muestra nada (es casi instantáneo)
     val rutaInicial = sesionViewModel.rutaInicial ?: return
 
-    // Borra la sesión guardada, vuelve a la bienvenida y borra todo el historial
     fun cerrarSesion() {
         sesionViewModel.cerrarSesion()
         navController.navigate(Routes.BIENVENIDA) {
@@ -54,7 +50,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
         }
     }
 
-    // Entra al home (o panel admin) borrando las pantallas de login del historial
+    // entra al home (o admin) sacando el login del historial
     fun entrarA(ruta: String) {
         navController.navigate(ruta) {
             popUpTo(Routes.BIENVENIDA) { inclusive = true }
@@ -63,7 +59,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
 
     NavHost(navController = navController, startDestination = rutaInicial) {
 
-        // ---------------- AUTENTICACIÓN ----------------
+        // auth
         composable(Routes.BIENVENIDA) {
             BienvenidaScreen(
                 onIniciarSesion = { navController.navigate(Routes.login(admin = false)) },
@@ -95,7 +91,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
             )
         }
 
-        // ---------------- CONSUMIDOR ----------------
+        // consumidor
         composable(Routes.HOME) {
             HomeScreen(
                 onBuscarRecetas = { navController.navigate(Routes.DESPENSA) },
@@ -183,7 +179,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
             )
         }
 
-        // ---------------- COMPRA ----------------
+        // compra
         composable(Routes.CARRITO) {
             CarritoScreen(
                 onVolver = { navController.popBackStack() },
@@ -213,7 +209,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
                 checkoutViewModel = checkoutViewModel,
                 onVolver = { navController.popBackStack() },
                 onPagoExitoso = { pedidoId ->
-                    // Se eliminan carro/despacho/resumen/pago del historial
+                    // saco carro/despacho/resumen/pago del historial
                     navController.navigate(Routes.pedidoConfirmado(pedidoId)) {
                         popUpTo(Routes.HOME)
                     }
@@ -241,7 +237,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
             )
         }
 
-        // ---------------- ADMINISTRADOR ----------------
+        // admin
         composable(Routes.ADMIN_PANEL) {
             AdminPanelScreen(
                 onGestionCatalogo = { navController.navigate(Routes.ADMIN_CATALOGO) },

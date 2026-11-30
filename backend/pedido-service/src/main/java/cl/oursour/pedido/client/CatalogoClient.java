@@ -9,7 +9,6 @@ import org.springframework.web.client.RestClientResponseException;
 import cl.oursour.pedido.dto.ProductoDto;
 import cl.oursour.pedido.exception.NegocioException;
 
-// Comunicación entre microservicios: pedido-service le pregunta a catalogo-service por HTTP
 @Component
 public class CatalogoClient {
 

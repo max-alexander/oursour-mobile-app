@@ -12,8 +12,7 @@ import cl.oursour.usuario.model.Usuario;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
-// Genera el token JWT que la app envía en cada petición ("Authorization: Bearer <token>").
-// El API Gateway valida el token con la misma clave secreta.
+// token que la app manda en cada request, el gateway lo valida con la misma clave
 @Service
 public class JwtService {
 
@@ -28,8 +27,8 @@ public class JwtService {
 	public String generarToken(Usuario usuario) {
 		Date ahora = new Date();
 		return Jwts.builder()
-				.subject(usuario.getEmail())          // quién es
-				.claim("rol", usuario.getRol().name()) // qué puede hacer
+				.subject(usuario.getEmail())
+				.claim("rol", usuario.getRol().name())
 				.claim("nombre", usuario.getNombre())
 				.issuedAt(ahora)
 				.expiration(new Date(ahora.getTime() + duracionMs))

@@ -4,8 +4,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-// Funciones de ayuda para mostrar datos en pantalla
-
 // 12990 -> "$12.990"
 fun formatearPrecio(valor: Int): String {
     return "$" + "%,d".format(valor).replace(',', '.')
@@ -17,7 +15,6 @@ fun formatearFecha(fecha: Long): String {
     return formato.format(Date(fecha))
 }
 
-// Reglas de despacho definidas por el equipo
 object ReglasDespacho {
     const val COSTO_DESPACHO = 3990
     const val MONTO_ENVIO_GRATIS = 50000

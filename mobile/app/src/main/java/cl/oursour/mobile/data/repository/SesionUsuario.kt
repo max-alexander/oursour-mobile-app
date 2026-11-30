@@ -6,8 +6,7 @@ import androidx.compose.runtime.setValue
 import cl.oursour.mobile.model.Rol
 import cl.oursour.mobile.model.Usuario
 
-// Guarda en memoria quién está usando la app y su token JWT (entregado por el backend al hacer login).
-// ApiClient lee el token para enviarlo en cada petición.
+// usuario logueado y su token, ApiClient lo lee de aquí
 object SesionUsuario {
 
     var usuario by mutableStateOf<Usuario?>(null)
@@ -22,7 +21,6 @@ object SesionUsuario {
     val esInvitado: Boolean
         get() = usuario?.rol == Rol.INVITADO
 
-    // Email con el que se guardan los pedidos en la base de datos local
     val emailActual: String
         get() = usuario?.email ?: "invitado"
 
@@ -31,7 +29,7 @@ object SesionUsuario {
         token = nuevoToken
     }
 
-    // El invitado no tiene token: puede ver recetas y productos, pero no comprar
+    // el invitado no tiene token: ve recetas y productos pero no compra
     fun iniciarComoInvitado() {
         usuario = Usuario("Invitado", "invitado", Rol.INVITADO)
         token = null

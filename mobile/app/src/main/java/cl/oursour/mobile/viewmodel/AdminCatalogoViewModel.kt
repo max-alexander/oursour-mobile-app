@@ -13,15 +13,13 @@ import cl.oursour.mobile.model.Ingrediente
 import cl.oursour.mobile.model.Producto
 import kotlinx.coroutines.launch
 
-// Gestión del catálogo por el administrador. Los cambios se envían al backend
-// (solo el rol ADMINISTRADOR tiene permiso; el api-gateway lo revisa con el token).
+// los cambios van al backend (solo ADMINISTRADOR, lo revisa el gateway)
 class AdminCatalogoViewModel : ViewModel() {
 
     // 0 = Recetas, 1 = Ingredientes, 2 = Productos
     var pestana by mutableIntStateOf(0)
         private set
 
-    // Mensaje que se muestra en un Snackbar (resultado de la operación o error del backend)
     var mensaje by mutableStateOf<String?>(null)
         private set
 
@@ -33,7 +31,6 @@ class AdminCatalogoViewModel : ViewModel() {
         mensaje = null
     }
 
-    // Ejecuta una llamada al backend y muestra el resultado en el Snackbar
     private fun enviar(textoExito: String, accion: suspend () -> Unit) {
         viewModelScope.launch {
             mensaje = try {
@@ -45,13 +42,11 @@ class AdminCatalogoViewModel : ViewModel() {
         }
     }
 
-    // ---------- Recetas ----------
     fun eliminarReceta(id: Int) {
         enviar("Receta eliminada") { CatalogoRepository.eliminarReceta(id) }
     }
 
-    // ---------- Ingredientes ----------
-    // Devuelve un error de validación (se muestra en el diálogo) o null si es válido y se envía
+    // error de validación o null si está ok
     fun guardarIngrediente(id: Int, nombre: String, categoria: CategoriaIngrediente): String? {
         if (nombre.isBlank()) return "El nombre es obligatorio"
         val repetido = CatalogoRepository.ingredientes.any {
@@ -73,7 +68,6 @@ class AdminCatalogoViewModel : ViewModel() {
         enviar("Ingrediente eliminado") { CatalogoRepository.eliminarIngrediente(id) }
     }
 
-    // ---------- Productos ----------
     fun guardarProducto(id: Int, nombre: String, descripcion: String, precioTexto: String, stockTexto: String): String? {
         val precio = precioTexto.toIntOrNull()
         val stock = stockTexto.toIntOrNull()
@@ -86,8 +80,7 @@ class AdminCatalogoViewModel : ViewModel() {
         val texto = if (id == 0) "Producto creado" else "Producto actualizado"
 
         enviar(texto) {
-            // Todo producto también aparece como ingrediente "Producto Our Sour" en la despensa,
-            // así que primero se crea (o se actualiza) ese ingrediente con el mismo nombre
+            // cada producto también es un ingrediente de la despensa, así que primero creo/actualizo ese ingrediente
             val ingrediente = CatalogoRepository.guardarIngrediente(
                 Ingrediente(existente?.ingredienteId ?: 0, nombre.trim(), CategoriaIngrediente.OUR_SOUR)
             )

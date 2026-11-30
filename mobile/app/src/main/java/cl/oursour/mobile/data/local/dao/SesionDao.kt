@@ -9,7 +9,6 @@ import cl.oursour.mobile.data.local.entity.SesionEntity
 @Dao
 interface SesionDao {
 
-    // REPLACE: si ya había una sesión guardada, la reemplaza por la nueva
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun guardar(sesion: SesionEntity)
 

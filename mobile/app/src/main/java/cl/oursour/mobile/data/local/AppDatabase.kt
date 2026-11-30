@@ -37,7 +37,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun sesionDao(): SesionDao
 
     companion object {
-        // Versión 1 -> 2: se agrega la tabla "sesion" sin borrar los datos que ya existían
+        // v1 -> v2: tabla sesion nueva sin borrar datos
         private val MIGRACION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
@@ -47,10 +47,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Versión 2 -> 3 (conexión al backend):
-        // - "sesion" ahora guarda el token JWT: se vuelve a crear (el usuario inicia sesión de nuevo)
-        // - "pedidos" usa el id del backend: se vuelve a crear y se llena desde el servidor
-        // - las métricas ahora las calcula el backend: se borra "eventos_busqueda"
+        // v2 -> v3 (backend): sesion ahora guarda el token, pedidos usa el id del backend y eventos_busqueda se va porque las métricas las hace el backend
         private val MIGRACION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("DROP TABLE IF EXISTS `sesion`")
@@ -69,7 +66,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Una sola instancia de la base de datos para toda la app (patrón Singleton)
+        // una sola instancia (singleton)
         @Volatile
         private var instancia: AppDatabase? = null
 

@@ -39,13 +39,12 @@ fun LoginScreen(
     onIrARegistro: () -> Unit,
     loginViewModel: LoginViewModel = viewModel()
 ) {
-    // La pantalla se entera del resultado del login por la variable pública del ViewModel
     val rolIngresado by loginViewModel.rolIngresado.collectAsState()
     LaunchedEffect(rolIngresado) {
         when (rolIngresado) {
             Rol.ADMINISTRADOR -> onLoginAdmin()
             Rol.CONSUMIDOR -> onLoginConsumidor()
-            else -> {} // todavía no inicia sesión
+            else -> {}
         }
     }
 
@@ -60,7 +59,7 @@ fun LoginScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Título: letras en SP, el resto en DP
+            // sp para texto, dp para lo demás
             Text(
                 text = if (modoAdmin) "Acceso administrador" else "Iniciar sesión",
                 fontSize = 32.sp,
@@ -86,7 +85,6 @@ fun LoginScreen(
             )
 
             Button(
-                // El ViewModel valida las credenciales con el backend (POST /api/auth/login)
                 onClick = { loginViewModel.login(modoAdmin) },
                 enabled = !loginViewModel.cargando,
                 modifier = Modifier.padding(top = 12.dp).fillMaxWidth().height(50.dp),
@@ -95,7 +93,6 @@ fun LoginScreen(
                 Text(text = if (loginViewModel.cargando) "Ingresando..." else "Ingresar")
             }
 
-            // Mensaje que entrega el backend o el ViewModel (ej: "Credenciales inválidas")
             loginViewModel.mensajeError?.let {
                 Spacer(modifier = Modifier.height(15.dp))
                 Text(
@@ -113,7 +110,6 @@ fun LoginScreen(
                 )
             } else {
                 Spacer(modifier = Modifier.height(24.dp))
-                // Texto y botón de texto en una fila, centrados en ambos sentidos
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center,
