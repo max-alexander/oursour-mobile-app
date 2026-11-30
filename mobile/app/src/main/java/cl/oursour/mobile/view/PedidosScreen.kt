@@ -45,7 +45,6 @@ import cl.oursour.mobile.view.components.FilaResumen
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.PedidosViewModel
 
-// Historial de pedidos guardados en la base de datos local
 @Composable
 fun PedidosScreen(
     onVolver: () -> Unit,

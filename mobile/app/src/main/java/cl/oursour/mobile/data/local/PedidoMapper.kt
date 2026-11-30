@@ -5,7 +5,6 @@ import cl.oursour.mobile.data.remote.PedidoResponse
 import java.time.LocalDateTime
 import java.time.ZoneId
 
-// Convierte el pedido que responde el backend (JSON) en la fila que se guarda en Room
 object PedidoMapper {
 
     fun aEntidad(pedido: PedidoResponse): PedidoEntity {
@@ -23,7 +22,7 @@ object PedidoMapper {
         )
     }
 
-    // "2026-11-28T18:04:34.55" -> milisegundos (así estaba guardada la fecha en Room)
+    // "2026-11-28T18:04:34.55" -> millis
     fun aMilisegundos(fecha: String): Long {
         return try {
             LocalDateTime.parse(fecha).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()

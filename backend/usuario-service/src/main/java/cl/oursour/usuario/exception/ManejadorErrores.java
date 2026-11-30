@@ -8,7 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-// Convierte las excepciones en un JSON simple {"mensaje": "..."} que la app puede mostrar
+// devuelve {"mensaje": "..."} para mostrarlo en la app
 @RestControllerAdvice
 public class ManejadorErrores {
 
@@ -17,7 +17,6 @@ public class ManejadorErrores {
 		return ResponseEntity.status(e.getStatus()).body(Map.of("mensaje", e.getMessage()));
 	}
 
-	// Falla de @Valid: se devuelve el primer mensaje de validación
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<Map<String, String>> validacion(MethodArgumentNotValidException e) {
 		String mensaje = e.getBindingResult().getFieldErrors().get(0).getDefaultMessage();

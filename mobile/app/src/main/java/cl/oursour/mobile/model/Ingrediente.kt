@@ -1,6 +1,5 @@
 package cl.oursour.mobile.model
 
-// Categorías en las que se agrupan los ingredientes en "Mi Despensa"
 enum class CategoriaIngrediente(val etiqueta: String) {
     OUR_SOUR("Productos Our Sour"),
     DESTILADO("Destilados"),

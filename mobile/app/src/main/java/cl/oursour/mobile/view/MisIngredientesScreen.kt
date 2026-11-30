@@ -38,7 +38,6 @@ import cl.oursour.mobile.view.components.EstadoVacio
 import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.DespensaViewModel
 
-// Lista de ingredientes frecuentes guardados en la base de datos local
 @Composable
 fun MisIngredientesScreen(
     onVolver: () -> Unit,

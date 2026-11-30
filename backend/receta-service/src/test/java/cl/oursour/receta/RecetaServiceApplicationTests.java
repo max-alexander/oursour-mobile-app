@@ -16,7 +16,6 @@ import cl.oursour.receta.service.MetricaService;
 import cl.oursour.receta.service.MotorRecomendacion;
 import cl.oursour.receta.service.RecetaService;
 
-// Levanta el servicio con H2 en memoria y las migraciones de Flyway
 @SpringBootTest
 class RecetaServiceApplicationTests {
 

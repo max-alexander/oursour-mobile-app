@@ -158,7 +158,7 @@ private fun SeccionMetrica(titulo: String, contenido: @Composable () -> Unit) {
     }
 }
 
-// Gráfico de barras verticales hecho con Box (sin librerías externas)
+// gráfico de barras con Box, sin librerías
 @Composable
 private fun GraficoBarras(datos: List<ConteoMetrica>) {
     if (datos.isEmpty()) {

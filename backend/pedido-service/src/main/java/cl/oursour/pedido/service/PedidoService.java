@@ -25,7 +25,7 @@ public class PedidoService {
 	private final CatalogoClient catalogoClient;
 
 	public Pedido crear(String usuarioEmail, PedidoRequest request) {
-		// 1. Se consulta cada producto al catálogo para usar el precio real y revisar el stock
+		// precio real y stock desde el catálogo
 		List<PedidoItem> items = new ArrayList<>();
 		int subtotal = 0;
 		for (ItemRequest item : request.items()) {
@@ -37,12 +37,10 @@ public class PedidoService {
 			subtotal += producto.precio() * item.cantidad();
 		}
 
-		// 2. Se descuenta el stock en catalogo-service
 		for (PedidoItem item : items) {
 			catalogoClient.descontarStock(item.getProductoId(), item.getCantidad());
 		}
 
-		// 3. Se calcula el despacho y se guarda el pedido
 		int despacho = ReglasDespacho.calcular(subtotal, request.retiroEnTienda());
 		Pedido pedido = new Pedido(null, usuarioEmail, LocalDateTime.now(),
 				request.retiroEnTienda() ? "Retiro en tienda" : "Despacho a domicilio",

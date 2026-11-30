@@ -13,7 +13,7 @@ val CremaOscura = Color(0xFFEFE6D4)
 val Verde = Color(0xFF2E7D32)
 val Rojo = Color(0xFFC62828)
 
-// Colores del modo oscuro
+// modo oscuro
 val DoradoNoche = Color(0xFFE5B850)
 val FondoNoche = Color(0xFF16130F)
 val SuperficieNoche = Color(0xFF241F19)

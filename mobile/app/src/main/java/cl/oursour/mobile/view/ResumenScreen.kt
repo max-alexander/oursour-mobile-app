@@ -31,7 +31,6 @@ import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.CarritoViewModel
 import cl.oursour.mobile.viewmodel.CheckoutViewModel
 
-// Resumen de la compra antes de pagar (checkout)
 @Composable
 fun ResumenScreen(
     checkoutViewModel: CheckoutViewModel,

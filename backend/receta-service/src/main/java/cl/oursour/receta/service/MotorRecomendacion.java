@@ -17,7 +17,6 @@ import cl.oursour.receta.repository.EventoRepository;
 import cl.oursour.receta.repository.RecetaRepository;
 import lombok.RequiredArgsConstructor;
 
-// Motor de sugerencia de recetas: la funcionalidad principal del proyecto
 @Service
 @RequiredArgsConstructor
 public class MotorRecomendacion {
@@ -26,13 +25,12 @@ public class MotorRecomendacion {
 	private final EventoRepository eventoRepository;
 
 	public List<RecetaRecomendada> recomendar(List<Long> ingredientes) {
-		Set<Long> seleccionados = new TreeSet<>(ingredientes); // TreeSet: sin repetidos y ordenado
+		Set<Long> seleccionados = new TreeSet<>(ingredientes); // sin repetidos y ordenado
 		registrarBusqueda(seleccionados);
 		return calcular(recetaRepository.findAll(), seleccionados);
 	}
 
-	// Compara los ingredientes seleccionados con los de cada receta y calcula el % de coincidencia.
-	// Solo devuelve recetas con al menos un ingrediente en común (o todas si no se seleccionó nada).
+	// % de coincidencia por receta. solo las que tengan algo en común (o todas si no marcó nada)
 	public List<RecetaRecomendada> calcular(List<Receta> recetas, Set<Long> seleccionados) {
 		List<RecetaRecomendada> resultado = new ArrayList<>();
 
@@ -49,17 +47,15 @@ public class MotorRecomendacion {
 			}
 		}
 
-		// Primero las recetas con mayor coincidencia
 		resultado.sort(Comparator.comparingInt(RecetaRecomendada::porcentaje).reversed());
 		return resultado;
 	}
 
-	// Guarda cada ingrediente y la combinación completa (ej: "1,10,62") para las métricas
+	// guardo cada ingrediente y la combinación completa para las métricas
 	private void registrarBusqueda(Set<Long> seleccionados) {
 		if (seleccionados.isEmpty()) {
 			return;
 		}
-		// Una búsqueda (el valor es cuántos ingredientes se marcaron)
 		eventoRepository.save(new Evento(Evento.BUSQUEDA, String.valueOf(seleccionados.size())));
 		for (Long id : seleccionados) {
 			eventoRepository.save(new Evento(Evento.INGREDIENTE, id.toString()));

@@ -6,5 +6,5 @@ data class Producto(
     val descripcion: String,
     val precio: Int,
     val stock: Int,
-    val ingredienteId: Int // Ingrediente de la despensa que representa este producto
+    val ingredienteId: Int
 )

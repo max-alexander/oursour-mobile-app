@@ -1,6 +1,5 @@
 package cl.oursour.mobile.navigation
 
-// Nombres de todas las rutas (pantallas) de la aplicación
 object Routes {
     // Autenticación
     const val BIENVENIDA = "bienvenida"
@@ -29,7 +28,6 @@ object Routes {
     const val ADMIN_RECETA_FORM = "admin/receta/{recetaId}"
     const val ADMIN_METRICAS = "admin/metricas"
 
-    // Funciones que arman la ruta con sus argumentos
     fun login(admin: Boolean) = "login?admin=$admin"
     fun recetas(ingredientes: List<Int>) = "recetas?ingredientes=${ingredientes.joinToString(",")}"
     fun recetaDetalle(recetaId: Int, ingredientes: Collection<Int> = emptyList()) =

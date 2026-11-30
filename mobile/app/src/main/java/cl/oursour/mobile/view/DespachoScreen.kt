@@ -41,7 +41,6 @@ import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.CarritoViewModel
 import cl.oursour.mobile.viewmodel.CheckoutViewModel
 
-// Dirección y despacho
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DespachoScreen(
@@ -147,7 +146,6 @@ fun DespachoScreen(
     }
 }
 
-// Título de cada bloque del formulario
 @Composable
 private fun TituloSeccion(texto: String, primero: Boolean = false) {
     Text(

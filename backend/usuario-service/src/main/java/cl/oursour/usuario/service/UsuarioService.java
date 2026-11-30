@@ -13,9 +13,8 @@ import cl.oursour.usuario.model.Usuario;
 import cl.oursour.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
-// Lógica de registro y login. El controller solo recibe la petición y llama a estos métodos.
 @Service
-@RequiredArgsConstructor // constructor con los campos final (inyección de dependencias)
+@RequiredArgsConstructor
 public class UsuarioService {
 
 	private final UsuarioRepository usuarioRepository;
@@ -27,7 +26,7 @@ public class UsuarioService {
 		if (usuarioRepository.existsByEmail(email)) {
 			throw new NegocioException(HttpStatus.CONFLICT, "Ya existe una cuenta con ese correo");
 		}
-		// Las cuentas creadas desde la app siempre son de consumidor
+		// desde la app siempre se crea como consumidor
 		Usuario usuario = new Usuario(null, request.nombre().trim(), email,
 				passwordEncoder.encode(request.password()), Rol.CONSUMIDOR);
 		usuarioRepository.save(usuario);
@@ -37,7 +36,6 @@ public class UsuarioService {
 	public AuthResponse login(LoginRequest request) {
 		Usuario usuario = usuarioRepository.findByEmail(request.email().trim().toLowerCase())
 				.orElseThrow(() -> new NegocioException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas"));
-		// matches compara la contraseña escrita con el hash BCrypt guardado
 		if (!passwordEncoder.matches(request.password(), usuario.getPassword())) {
 			throw new NegocioException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas");
 		}

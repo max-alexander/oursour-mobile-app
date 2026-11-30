@@ -8,8 +8,7 @@ import cl.oursour.mobile.util.formatearPrecio
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-// Pruebas unitarias de la lógica de la app que no depende de Android.
-// El motor de recomendación ahora está en el backend y se prueba en receta-service (MotorRecomendacionTest).
+// el motor ahora se prueba en receta-service
 class ReglasAppTest {
 
     @Test

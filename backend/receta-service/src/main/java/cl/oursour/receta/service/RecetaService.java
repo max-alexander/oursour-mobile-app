@@ -28,7 +28,7 @@ public class RecetaService {
 				.orElseThrow(() -> new NegocioException(HttpStatus.NOT_FOUND, "Receta no encontrada"));
 	}
 
-	// Ver el detalle cuenta como "receta consultada" para las métricas
+	// ver el detalle cuenta como receta consultada
 	public Receta verDetalle(Long id) {
 		Receta receta = buscar(id);
 		eventoRepository.save(new Evento(Evento.RECETA, receta.getTitulo()));
@@ -46,7 +46,7 @@ public class RecetaService {
 		receta.setTipo(datos.getTipo());
 		receta.setDescripcion(datos.getDescripcion());
 		receta.setProductoId(datos.getProductoId());
-		// clear + addAll para que JPA reemplace las filas de las tablas hijas
+		// clear + addAll para que JPA reemplace las filas hijas
 		receta.getIngredientes().clear();
 		receta.getIngredientes().addAll(datos.getIngredientes());
 		receta.getPasos().clear();

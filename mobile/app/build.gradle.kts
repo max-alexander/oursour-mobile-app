@@ -4,19 +4,17 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    // KSP genera el código de Room (DAOs y base de datos) en tiempo de compilación
     alias(libs.plugins.ksp)
 }
 
-// Datos de la firma del APK release. El archivo keystore.properties NO se sube a GitHub.
+// firma del release, keystore.properties no se sube a github
 val keystoreProperties = Properties()
 val keystoreFile = rootProject.file("keystore.properties")
 if (keystoreFile.exists()) {
     keystoreProperties.load(keystoreFile.inputStream())
 }
 
-// URL del API Gateway. Por defecto 10.0.2.2 (el localhost del PC visto desde el emulador).
-// Para un celular físico se cambia en gradle.properties: API_URL=http://192.168.1.10:8080/
+// 10.0.2.2 = localhost del PC visto desde el emulador. para celular cambiar API_URL en gradle.properties
 val apiUrl = (project.findProperty("API_URL") as String?) ?: "http://10.0.2.2:8080/"
 
 android {
@@ -75,18 +73,16 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
 
-    // Navegación entre pantallas
     implementation(libs.androidx.navigation.compose)
 
-    // Base de datos local (Room / SQLite)
+    // room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    // Lectura y generación de códigos QR
+    // QR
     implementation(libs.zxing.android.embedded)
 
-    // Conexión al backend (API Gateway)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging)

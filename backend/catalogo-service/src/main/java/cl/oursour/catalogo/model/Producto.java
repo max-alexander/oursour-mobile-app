@@ -13,7 +13,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// Producto Our Sour que se vende en la app
 @Entity
 @Table(name = "productos")
 @Data
@@ -43,7 +42,7 @@ public class Producto {
 	@Column(nullable = false)
 	private Integer stock;
 
-	// Ingrediente de la despensa que representa este producto (ej: "Our Sour Limón")
+	// ingrediente de la despensa que corresponde a este producto
 	@NotNull(message = "El ingrediente asociado es obligatorio")
 	@Column(name = "ingrediente_id", nullable = false)
 	private Long ingredienteId;

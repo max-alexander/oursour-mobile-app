@@ -21,7 +21,6 @@ class RecetaDetalleViewModel(application: Application) : AndroidViewModel(applic
     var receta by mutableStateOf<Receta?>(null)
         private set
 
-    // Ingredientes que el usuario tiene disponibles
     var disponibles by mutableStateOf<Set<Int>>(emptySet())
         private set
 
@@ -30,16 +29,15 @@ class RecetaDetalleViewModel(application: Application) : AndroidViewModel(applic
     fun cargar(recetaId: Int, seleccionados: Set<Int>) {
         if (cargada) return
         cargada = true
-        // Primero se muestra la copia que ya se descargó, para que la pantalla aparezca al tiro
+        // primero lo que ya está descargado para que aparezca al tiro
         receta = CatalogoRepository.buscarReceta(recetaId)
 
         viewModelScope.launch {
-            // Si no viene una selección (ej: desde un QR), se usan los ingredientes frecuentes (Room)
+            // si no hay selección (ej: viene de un QR) uso los frecuentes
             disponibles = seleccionados.ifEmpty {
                 frecuenteDao.obtenerTodos().first().map { it.ingredienteId }.toSet()
             }
-            // GET /api/recetas/{id}: trae la versión más reciente y el backend
-            // la cuenta como "receta consultada" para las métricas
+            // trae lo último del backend y suma una consulta en métricas
             try {
                 receta = ApiClient.api.verReceta(recetaId)
             } catch (e: Exception) {

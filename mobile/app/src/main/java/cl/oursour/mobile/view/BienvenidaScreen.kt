@@ -44,7 +44,6 @@ fun BienvenidaScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Logo: círculo con el ícono de cóctel
         Box(
             modifier = Modifier
                 .padding(bottom = 24.dp)
@@ -94,7 +93,6 @@ fun BienvenidaScreen(
             Text(text = "Usar como invitado")
         }
 
-        // Empuja el acceso de administrador hacia abajo
         Spacer(Modifier.weight(1f))
 
         TextButton(onClick = onAccesoAdmin) {

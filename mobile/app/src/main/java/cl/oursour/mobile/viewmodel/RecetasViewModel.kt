@@ -25,7 +25,6 @@ class RecetasViewModel : ViewModel() {
     var error by mutableStateOf<String?>(null)
         private set
 
-    // Le pide al backend (motor de recomendación) las recetas compatibles con los ingredientes
     fun cargar(ingredientesSeleccionados: Set<Int>) {
         cargando = true
         error = null

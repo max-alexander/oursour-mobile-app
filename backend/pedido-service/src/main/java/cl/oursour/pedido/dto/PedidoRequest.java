@@ -6,7 +6,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 
-// Lo que envía la app al confirmar el pago. El precio NO viene de la app: se consulta al catálogo.
+// el precio no viene de la app, se saca del catálogo
 public record PedidoRequest(
 		@Valid @NotEmpty(message = "El carro está vacío") List<ItemRequest> items,
 		boolean retiroEnTienda,

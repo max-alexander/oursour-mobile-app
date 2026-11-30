@@ -10,18 +10,17 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
 
-// Todos los endpoints del backend. Todas las rutas pasan por el API Gateway (puerto 8080).
-// suspend: cada llamada se ejecuta dentro de una corrutina (viewModelScope.launch)
+// todo pasa por el gateway (8080)
 interface ApiService {
 
-    // ---------- Autenticación (usuario-service) ----------
+    // auth
     @POST("api/auth/login")
     suspend fun login(@Body request: LoginRequest): AuthResponse
 
     @POST("api/auth/registro")
     suspend fun registrar(@Body request: RegistroRequest): AuthResponse
 
-    // ---------- Catálogo (catalogo-service) ----------
+    // catálogo
     @GET("api/catalogo/ingredientes")
     suspend fun listarIngredientes(): List<Ingrediente>
 
@@ -46,11 +45,11 @@ interface ApiService {
     @DELETE("api/catalogo/productos/{id}")
     suspend fun eliminarProducto(@Path("id") id: Int)
 
-    // ---------- Recetas (receta-service) ----------
+    // recetas
     @GET("api/recetas")
     suspend fun listarRecetas(): List<Receta>
 
-    // Además de devolver la receta, el backend la cuenta como "receta consultada"
+    // esto además suma una receta consultada en las métricas
     @GET("api/recetas/{id}")
     suspend fun verReceta(@Path("id") id: Int): Receta
 
@@ -72,7 +71,7 @@ interface ApiService {
     @DELETE("api/recetas/metricas")
     suspend fun reiniciarMetricas()
 
-    // ---------- Pedidos (pedido-service) ----------
+    // pedidos
     @POST("api/pedidos")
     suspend fun crearPedido(@Body request: PedidoRequest): PedidoResponse
 

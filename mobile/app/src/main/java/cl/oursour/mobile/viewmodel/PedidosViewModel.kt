@@ -14,13 +14,11 @@ import cl.oursour.mobile.data.repository.SesionUsuario
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-// La pantalla lee los pedidos desde Room (Flow). Al abrirla se descargan del backend
-// y se guardan en Room, así la lista se actualiza sola y también funciona sin conexión.
+// se lee de Room y al abrir se baja del backend, así funciona sin conexión
 class PedidosViewModel(application: Application) : AndroidViewModel(application) {
 
     private val pedidoDao = AppDatabase.obtener(application).pedidoDao()
 
-    // Solo los pedidos del usuario que inició sesión
     val pedidos: Flow<List<PedidoEntity>> = pedidoDao.obtenerPorUsuario(SesionUsuario.emailActual)
 
     var pedido by mutableStateOf<PedidoEntity?>(null)
@@ -30,9 +28,8 @@ class PedidosViewModel(application: Application) : AndroidViewModel(application)
         sincronizar()
     }
 
-    // GET /api/pedidos/mis-pedidos -> se guardan (o actualizan) en Room
     fun sincronizar() {
-        if (SesionUsuario.token == null) return // el invitado no tiene pedidos en el backend
+        if (SesionUsuario.token == null) return // invitado
         viewModelScope.launch {
             try {
                 val remotos = ApiClient.api.misPedidos()

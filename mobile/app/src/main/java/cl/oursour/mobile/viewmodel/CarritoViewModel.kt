@@ -10,8 +10,7 @@ import cl.oursour.mobile.model.Producto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-// Toda la lógica del carro de compras. El carro se guarda en Room,
-// por lo que se mantiene aunque se cierre la aplicación.
+// el carro está en Room, así no se pierde al cerrar la app
 class CarritoViewModel(application: Application) : AndroidViewModel(application) {
 
     private val carritoDao = AppDatabase.obtener(application).carritoDao()
