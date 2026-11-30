@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 object ApiClient {
 
     private val httpClient = OkHttpClient.Builder()
-        // Agrega "Authorization: Bearer <token>" a cada petición si hay una sesión iniciada
+        // agrega el Bearer si hay sesión
         .addInterceptor { chain ->
             val token = SesionUsuario.token
             val peticion = if (token != null) {
@@ -24,7 +24,7 @@ object ApiClient {
             }
             chain.proceed(peticion)
         }
-        // En debug se ve en Logcat cada petición y respuesta (filtrar por "okhttp")
+        // en debug se ve en Logcat (filtrar por okhttp)
         .addInterceptor(
             HttpLoggingInterceptor().apply {
                 level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
@@ -42,10 +42,9 @@ object ApiClient {
         .build()
         .create(ApiService::class.java)
 
-    // Convierte cualquier error de red en un mensaje para mostrar en pantalla
     fun mensajeDeError(e: Exception): String {
         return when (e) {
-            // El backend respondió con error (400, 401, 403, 404, 409...): se lee {"mensaje": "..."}
+            // el backend respondió con error, se lee el {"mensaje"}
             is HttpException -> {
                 val cuerpo = e.response()?.errorBody()?.string()
                 val mensaje = try {
@@ -59,7 +58,7 @@ object ApiClient {
                     else -> "Error del servidor (${e.code()})"
                 }
             }
-            // No hubo respuesta: backend apagado, sin internet o IP incorrecta
+            // sin respuesta: backend apagado, sin internet o IP mala
             is IOException -> "No se pudo conectar con el servidor"
             else -> "Ocurrió un error inesperado"
         }

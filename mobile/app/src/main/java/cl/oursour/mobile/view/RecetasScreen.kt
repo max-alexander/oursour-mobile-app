@@ -55,7 +55,6 @@ fun RecetasScreen(
     onVerReceta: (Int) -> Unit,
     recetasViewModel: RecetasViewModel = viewModel()
 ) {
-    // Se ejecuta el motor de sugerencias al entrar a la pantalla
     LaunchedEffect(ingredientesSeleccionados) {
         recetasViewModel.cargar(ingredientesSeleccionados)
     }

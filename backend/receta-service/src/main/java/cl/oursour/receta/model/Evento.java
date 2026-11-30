@@ -12,7 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// Cada búsqueda o consulta queda registrada; las métricas se calculan con GROUP BY sobre esta tabla
+// las métricas salen de un GROUP BY sobre esta tabla
 @Entity
 @Table(name = "eventos")
 @Data

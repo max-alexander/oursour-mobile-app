@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface IngredienteFrecuenteDao {
 
-    // Flow: la pantalla se actualiza sola cada vez que cambia la tabla
     @Query("SELECT * FROM ingredientes_frecuentes ORDER BY nombre")
     fun obtenerTodos(): Flow<List<IngredienteFrecuenteEntity>>
 

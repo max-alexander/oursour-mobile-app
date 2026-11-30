@@ -17,8 +17,7 @@ import cl.oursour.mobile.util.ReglasDespacho
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// ViewModel compartido por las pantallas Despacho -> Resumen -> Pago,
-// así los datos ingresados en una pantalla siguen disponibles en la siguiente.
+// compartido por despacho -> resumen -> pago para no perder los datos
 class CheckoutViewModel(application: Application) : AndroidViewModel(application) {
 
     private val carritoDao = AppDatabase.obtener(application).carritoDao()
@@ -27,7 +26,6 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
     val direccionTienda = "Av. Italia 1234, Providencia"
     val comunas = listOf("Santiago", "Providencia", "Las Condes", "Ñuñoa", "Vitacura", "La Reina", "Maipú", "La Florida")
 
-    // ---------- DESPACHO ----------
     var retiroEnTienda by mutableStateOf(false)
         private set
     var nombreReceptor by mutableStateOf("")
@@ -82,7 +80,6 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
     fun textoEntrega(): String =
         if (retiroEnTienda) "Retiro en tienda: $direccionTienda" else "$direccion, $comuna"
 
-    // ---------- PAGO SANDBOX ----------
     var numeroTarjeta by mutableStateOf("")
         private set
     var titular by mutableStateOf("")
@@ -133,10 +130,8 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
         return errorPago == null
     }
 
-    // Simula la respuesta de una pasarela de pago sandbox.
-    // Las tarjetas terminadas en 0000 son rechazadas para poder probar el caso de error.
-    // Si el pago se aprueba, el pedido se crea en el backend (pedido-service), que revisa el stock,
-    // usa el precio real del catálogo y calcula el despacho.
+    // pago sandbox: tarjetas terminadas en 0000 se rechazan para probar el error
+    // si se aprueba se crea el pedido en pedido-service (stock, precio real y despacho)
     fun pagar(onPedidoCreado: (Int) -> Unit) {
         if (!validarPago()) return
         if (SesionUsuario.esInvitado) {
@@ -163,14 +158,13 @@ class CheckoutViewModel(application: Application) : AndroidViewModel(application
                         direccion = textoEntrega()
                     )
                 )
-                // Copia local del pedido en Room (se ve en "Mis pedidos" aunque no haya conexión)
+                // copia local para verlo sin conexión
                 pedidoDao.guardar(PedidoMapper.aEntidad(pedido))
                 carritoDao.vaciar()
-                CatalogoRepository.cargar() // el stock cambió en el backend
+                CatalogoRepository.cargar() // cambió el stock
                 limpiarPago()
                 onPedidoCreado(pedido.id)
             } catch (e: Exception) {
-                // Ej: "Stock insuficiente de Our Sour Mango" (409) o sin conexión
                 errorPago = ApiClient.mensajeDeError(e)
             }
             procesando = false

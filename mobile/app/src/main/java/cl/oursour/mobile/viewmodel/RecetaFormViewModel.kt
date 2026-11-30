@@ -13,7 +13,6 @@ import cl.oursour.mobile.model.RecetaIngrediente
 import cl.oursour.mobile.model.TipoReceta
 import kotlinx.coroutines.launch
 
-// Formulario para crear (id = 0) o editar una receta desde el panel de administración
 class RecetaFormViewModel : ViewModel() {
 
     var recetaId = 0
@@ -25,7 +24,7 @@ class RecetaFormViewModel : ViewModel() {
         private set
     var tipo by mutableStateOf(TipoReceta.COCTEL)
         private set
-    var pasos by mutableStateOf("") // Un paso por línea
+    var pasos by mutableStateOf("") // un paso por línea
         private set
     var productoId by mutableStateOf<Int?>(null)
         private set
@@ -34,7 +33,7 @@ class RecetaFormViewModel : ViewModel() {
     var guardando by mutableStateOf(false)
         private set
 
-    // ingredienteId -> cantidad. Si el id está en el mapa, el ingrediente está seleccionado.
+    // si el id está en el mapa, está seleccionado
     val cantidades = mutableStateMapOf<Int, String>()
 
     private var cargado = false
@@ -96,7 +95,6 @@ class RecetaFormViewModel : ViewModel() {
             productoId = productoId!!
         )
 
-        // POST (nueva) o PUT (editar) a /api/recetas
         guardando = true
         viewModelScope.launch {
             try {

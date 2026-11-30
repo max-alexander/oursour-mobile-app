@@ -64,9 +64,6 @@ import cl.oursour.mobile.viewmodel.CarritoViewModel
 import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.BarcodeEncoder
 
-// Componentes reutilizables para mantener un diseño consistente en toda la app
-
-// Barra superior con botón "volver" opcional y acciones a la derecha
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OurSourTopBar(
@@ -91,7 +88,6 @@ fun OurSourTopBar(
     )
 }
 
-// Icono del carro con la cantidad de productos (leída desde Room)
 @Composable
 fun CarritoBoton(
     onClick: () -> Unit,
@@ -107,7 +103,6 @@ fun CarritoBoton(
     }
 }
 
-// Botón principal de ancho completo
 @Composable
 fun BotonPrincipal(
     texto: String,
@@ -130,7 +125,6 @@ fun BotonPrincipal(
     }
 }
 
-// Botón dorado para las acciones de compra
 @Composable
 fun BotonDorado(
     texto: String,
@@ -157,7 +151,6 @@ fun BotonDorado(
     }
 }
 
-// Mensaje para listas vacías
 @Composable
 fun EstadoVacio(
     icono: ImageVector,
@@ -191,7 +184,6 @@ fun EstadoVacio(
     }
 }
 
-// Círculo con el icono del tipo de receta
 @Composable
 fun IconoReceta(tipo: TipoReceta, tamano: Dp = 52.dp) {
     Box(
@@ -209,7 +201,6 @@ fun IconoReceta(tipo: TipoReceta, tamano: Dp = 52.dp) {
     }
 }
 
-// Selector "-  2  +" para cantidades
 @Composable
 fun SelectorCantidad(
     cantidad: Int,
@@ -236,7 +227,6 @@ fun SelectorCantidad(
     }
 }
 
-// Fila "etiqueta ........ valor" usada en resúmenes de compra
 @Composable
 fun FilaResumen(etiqueta: String, valor: String, destacado: Boolean = false) {
     Row(
@@ -255,7 +245,6 @@ fun FilaResumen(etiqueta: String, valor: String, destacado: Boolean = false) {
     }
 }
 
-// Genera y muestra un código QR a partir de un texto (usa ZXing)
 @Composable
 fun QrImagen(contenido: String, modifier: Modifier = Modifier, tamano: Dp = 180.dp) {
     val bitmap = remember(contenido) {
@@ -268,8 +257,7 @@ fun QrImagen(contenido: String, modifier: Modifier = Modifier, tamano: Dp = 180.
     )
 }
 
-// Imagen de cada producto, guardada en res/drawable.
-// Los productos nuevos que cree el administrador usan la imagen genérica.
+// imagen de cada producto en res/drawable, los nuevos usan la genérica
 @DrawableRes
 fun imagenProducto(productoId: Int): Int = when (productoId) {
     1 -> R.drawable.producto_limon
@@ -287,13 +275,11 @@ fun ImagenProducto(productoId: Int, modifier: Modifier = Modifier, esquinas: Dp 
     Image(
         painter = painterResource(id = imagenProducto(productoId)),
         contentDescription = null,
-        // Crop: llena el espacio recortando los bordes sin deformar la imagen
         contentScale = ContentScale.Crop,
         modifier = modifier.clip(RoundedCornerShape(esquinas))
     )
 }
 
-// Aviso que aparece si no se pudo descargar el catálogo del backend, con botón para reintentar
 @Composable
 fun AvisoSinConexion(modifier: Modifier = Modifier) {
     val error = CatalogoRepository.error ?: return

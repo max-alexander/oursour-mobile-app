@@ -25,8 +25,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 
-// Se ejecuta en cada petición: si trae "Authorization: Bearer <token>" y el token es válido,
-// deja al usuario autenticado con su rol y le pasa su correo a los microservicios.
+// si viene un token válido deja al usuario autenticado y le pasa el correo a los servicios
 @Component
 public class JwtFiltro extends OncePerRequestFilter {
 
@@ -44,31 +43,30 @@ public class JwtFiltro extends OncePerRequestFilter {
 		String header = request.getHeader("Authorization");
 
 		if (header == null || !header.startsWith("Bearer ")) {
-			chain.doFilter(request, response); // sin token: Spring Security decide si la ruta es pública
+			chain.doFilter(request, response);
 			return;
 		}
 
 		try {
-			// Verifica la firma y la fecha de expiración; si algo falla lanza JwtException
 			Claims claims = Jwts.parser().verifyWith(clave).build()
 					.parseSignedClaims(header.substring(7))
 					.getPayload();
 			String email = claims.getSubject();
 			String rol = claims.get("rol", String.class);
 
-			// "ROLE_ADMINISTRADOR" es lo que revisa hasRole("ADMINISTRADOR") en SecurityConfig
+			// hasRole("ADMINISTRADOR") busca ROLE_ADMINISTRADOR
 			var autenticacion = new UsernamePasswordAuthenticationToken(email, null,
 					List.of(new SimpleGrantedAuthority("ROLE_" + rol)));
 			SecurityContextHolder.getContext().setAuthentication(autenticacion);
 
 			chain.doFilter(new ConCorreo(request, email), response);
 		} catch (JwtException e) {
-			// Token inválido o vencido: se sigue sin autenticar y la ruta protegida responde 401
+			// token malo o vencido: sigue sin autenticar y la ruta protegida da 401
 			chain.doFilter(request, response);
 		}
 	}
 
-	// Copia de la petición que agrega el header X-Usuario-Email (el cliente no lo puede falsificar)
+	// agrega X-Usuario-Email, así el cliente no lo puede mandar falso
 	static class ConCorreo extends HttpServletRequestWrapper {
 
 		private final String email;

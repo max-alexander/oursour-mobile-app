@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// @Embeddable: no es una tabla propia, son filas de "receta_ingredientes" que pertenecen a una receta
+// @Embeddable: no es entidad aparte, son filas de receta_ingredientes
 @Embeddable
 @Data
 @NoArgsConstructor

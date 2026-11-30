@@ -1,6 +1,6 @@
 package cl.oursour.pedido.service;
 
-// Misma regla que la app: envío gratis desde $50.000, retiro en tienda sin costo
+// misma regla que en la app: gratis desde $50.000, retiro sin costo
 public final class ReglasDespacho {
 
 	public static final int COSTO_DESPACHO = 3990;

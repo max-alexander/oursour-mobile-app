@@ -48,7 +48,6 @@ import cl.oursour.mobile.view.components.OurSourTopBar
 import cl.oursour.mobile.viewmodel.CarritoViewModel
 import kotlinx.coroutines.launch
 
-// Catálogo de productos Our Sour
 @Composable
 fun CatalogoScreen(
     onVolver: () -> Unit,

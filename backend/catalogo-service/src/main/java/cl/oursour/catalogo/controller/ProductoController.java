@@ -53,7 +53,7 @@ public class ProductoController {
 		catalogoService.eliminarProducto(id);
 	}
 
-	// PUT /api/catalogo/productos/1/descontar-stock?cantidad=2  (lo usa pedido-service)
+	// lo usa pedido-service
 	@PutMapping("/{id}/descontar-stock")
 	public Producto descontarStock(@PathVariable Long id, @RequestParam int cantidad) {
 		return catalogoService.descontarStock(id, cantidad);

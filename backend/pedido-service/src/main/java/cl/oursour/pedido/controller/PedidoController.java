@@ -20,7 +20,7 @@ import cl.oursour.pedido.service.PedidoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-// El api-gateway valida el JWT y agrega el header "X-Usuario-Email" con el correo del token
+// el gateway manda el correo del token en X-Usuario-Email
 @RestController
 @RequestMapping("/api/pedidos")
 @RequiredArgsConstructor
@@ -39,7 +39,6 @@ public class PedidoController {
 		return pedidoService.misPedidos(email);
 	}
 
-	// Solo ADMINISTRADOR (lo controla el api-gateway)
 	@GetMapping
 	public List<Pedido> todos() {
 		return pedidoService.todos();
@@ -50,7 +49,6 @@ public class PedidoController {
 		return pedidoService.buscar(id);
 	}
 
-	// Solo ADMINISTRADOR: PUT /api/pedidos/1/estado  {"estado": "En preparación"}
 	@PutMapping("/{id}/estado")
 	public Pedido cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest request) {
 		return pedidoService.cambiarEstado(id, request.estado());

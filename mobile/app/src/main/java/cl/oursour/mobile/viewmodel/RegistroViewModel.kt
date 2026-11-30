@@ -64,8 +64,7 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
         error = null
     }
 
-    // Devuelve un mensaje de error o null si el formulario es válido
-    // (el backend vuelve a validar lo mismo con @Valid)
+    // error o null si está ok (el backend valida lo mismo con @Valid)
     private fun validar(): String? {
         if (nombre.isBlank()) return "Ingresa tu nombre"
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) return "El correo no tiene un formato válido"
@@ -84,11 +83,10 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
 
         viewModelScope.launch {
             try {
-                // El backend crea la cuenta (contraseña cifrada con BCrypt) y responde con el token JWT.
-                // Si el correo ya existe responde 409 con el mensaje "Ya existe una cuenta con ese correo".
+                // el backend crea la cuenta y devuelve el token. si el correo ya existe da 409
                 val respuesta = usuarioRepository.registrarEnServidor(nombre.trim(), email.lowercase(), password)
                 SesionUsuario.iniciar(Usuario(respuesta.nombre, respuesta.email, Rol.CONSUMIDOR), respuesta.token)
-                // "Marquita" de sesión iniciada en la base de datos local
+                // marquita de sesión
                 sesionDao.guardar(SesionEntity(email = respuesta.email, nombre = respuesta.nombre, rol = Rol.CONSUMIDOR.name, token = respuesta.token))
                 usuarioRepository.guardarCopiaLocal(respuesta)
                 println("MQ usuario almacenado: ${respuesta.email}")

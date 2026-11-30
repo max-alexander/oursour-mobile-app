@@ -138,7 +138,6 @@ fun RecetaDetalleScreen(
             Text("Ingredientes necesarios", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(8.dp))
 
-            // ✓ si el usuario lo tiene, ✗ si le falta
             receta.ingredientes.forEach { item ->
                 val ingrediente = CatalogoRepository.buscarIngrediente(item.ingredienteId)
                 val lotiene = detalleViewModel.tieneIngrediente(item.ingredienteId)
@@ -175,7 +174,6 @@ fun RecetaDetalleScreen(
 
             Spacer(Modifier.height(24.dp))
 
-            // ¿Falta el producto Our Sour? -> invitar a comprarlo. Si no -> ¡a preparar!
             if (producto != null) {
                 val falta = detalleViewModel.faltaProductoOurSour()
                 Card(

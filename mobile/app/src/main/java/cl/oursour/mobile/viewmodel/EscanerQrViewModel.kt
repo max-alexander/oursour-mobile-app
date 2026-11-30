@@ -11,7 +11,6 @@ import cl.oursour.mobile.data.local.entity.IngredienteFrecuenteEntity
 import cl.oursour.mobile.data.repository.CatalogoRepository
 import kotlinx.coroutines.launch
 
-// Posibles resultados al leer un código QR
 sealed class ResultadoQr {
     data class AbrirProducto(val productoId: Int) : ResultadoQr()
     data class AbrirReceta(val recetaId: Int) : ResultadoQr()
@@ -19,8 +18,7 @@ sealed class ResultadoQr {
     data class NoReconocido(val contenido: String) : ResultadoQr()
 }
 
-// Los QR de Our Sour tienen el formato "OURSOUR:<TIPO>:<ID>"
-// Ej: OURSOUR:PRODUCTO:1, OURSOUR:RECETA:4, OURSOUR:INGREDIENTE:11
+// formato OURSOUR:<TIPO>:<ID>, ej: OURSOUR:PRODUCTO:1
 class EscanerQrViewModel(application: Application) : AndroidViewModel(application) {
 
     private val frecuenteDao = AppDatabase.obtener(application).ingredienteFrecuenteDao()
@@ -47,7 +45,6 @@ class EscanerQrViewModel(application: Application) : AndroidViewModel(applicatio
         return resultado
     }
 
-    // Un QR de ingrediente lo agrega directamente a "Mis ingredientes frecuentes" (Room)
     private fun guardarIngrediente(id: Int, contenido: String): ResultadoQr {
         val ingrediente = CatalogoRepository.buscarIngrediente(id) ?: return ResultadoQr.NoReconocido(contenido)
         viewModelScope.launch {

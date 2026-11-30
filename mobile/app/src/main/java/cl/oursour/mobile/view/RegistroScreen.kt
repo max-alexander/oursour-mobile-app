@@ -43,7 +43,7 @@ fun RegistroScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Título: letras en SP, el resto en DP
+            // sp para texto, dp para lo demás
             Text(
                 text = "Crear cuenta",
                 fontSize = 32.sp,

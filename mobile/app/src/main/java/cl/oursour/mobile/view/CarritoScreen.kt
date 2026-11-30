@@ -112,7 +112,6 @@ fun CarritoScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Aviso de envío gratis
             item {
                 val faltaParaGratis = ReglasDespacho.MONTO_ENVIO_GRATIS - subtotal
                 Text(

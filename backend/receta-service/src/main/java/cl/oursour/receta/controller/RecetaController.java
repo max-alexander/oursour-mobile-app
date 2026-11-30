@@ -42,19 +42,16 @@ public class RecetaController {
 		return recetaService.verDetalle(id);
 	}
 
-	// POST /api/recetas/recomendar  {"ingredientes": [10, 1, 62]}
 	@PostMapping("/recomendar")
 	public List<RecetaRecomendada> recomendar(@Valid @RequestBody RecomendarRequest request) {
 		return motorRecomendacion.recomendar(request.ingredientes());
 	}
 
-	// Solo ADMINISTRADOR (lo controla el api-gateway)
 	@GetMapping("/metricas")
 	public Metricas metricas() {
 		return metricaService.obtener();
 	}
 
-	// Solo ADMINISTRADOR: borra los eventos para reiniciar las métricas
 	@DeleteMapping("/metricas")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void reiniciarMetricas() {

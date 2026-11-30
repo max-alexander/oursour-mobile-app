@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PedidoDao {
 
-    // REPLACE: si el pedido ya estaba guardado (mismo id) se actualiza, por ejemplo su estado
+    // REPLACE para que se actualice el estado si ya existía
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun guardar(pedido: PedidoEntity)
 

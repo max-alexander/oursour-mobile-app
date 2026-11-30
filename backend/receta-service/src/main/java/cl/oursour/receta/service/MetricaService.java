@@ -38,7 +38,6 @@ public class MetricaService {
 		return eventoRepository.contarPorTipo(tipo, PageRequest.of(0, TOP));
 	}
 
-	// Tendencia: cuántas búsquedas hubo cada uno de los últimos 7 días (de más antiguo a hoy)
 	private List<ConteoMetrica> busquedasPorDia() {
 		LocalDate hoy = LocalDate.now();
 		List<Evento> eventos = eventoRepository.findByTipoAndFechaAfter(Evento.BUSQUEDA,

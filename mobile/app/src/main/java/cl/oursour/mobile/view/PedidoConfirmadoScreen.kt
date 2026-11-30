@@ -43,7 +43,7 @@ fun PedidoConfirmadoScreen(
     LaunchedEffect(pedidoId) { pedidosViewModel.cargarPedido(pedidoId) }
     val pedido = pedidosViewModel.pedido
 
-    // El botón "atrás" lleva al inicio (no se vuelve a la pantalla de pago)
+    // atrás vuelve al inicio, no al pago
     BackHandler { onInicio() }
 
     Column(

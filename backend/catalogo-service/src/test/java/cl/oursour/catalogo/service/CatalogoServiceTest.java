@@ -28,7 +28,6 @@ class CatalogoServiceTest {
 		productoRepository = Mockito.mock(ProductoRepository.class);
 		ingredienteRepository = Mockito.mock(IngredienteRepository.class);
 		service = new CatalogoService(ingredienteRepository, productoRepository);
-		// save devuelve el mismo producto que recibe
 		when(productoRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 	}
 

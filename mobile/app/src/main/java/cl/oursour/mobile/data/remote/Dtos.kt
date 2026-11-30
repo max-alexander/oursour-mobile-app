@@ -2,20 +2,17 @@ package cl.oursour.mobile.data.remote
 
 import cl.oursour.mobile.model.Receta
 
-// Clases que representan el JSON que se envía y se recibe del backend.
-// Ingrediente, Producto y Receta (paquete model) tienen los mismos campos que el JSON, así que se usan directo.
-
-// ---------- usuario-service ----------
+// usuario-service
 data class LoginRequest(val email: String, val password: String)
 
 data class RegistroRequest(val nombre: String, val email: String, val password: String)
 
 data class AuthResponse(val token: String, val nombre: String, val email: String, val rol: String)
 
-// ---------- receta-service ----------
+// receta-service
 data class RecomendarRequest(val ingredientes: List<Int>)
 
-// "faltantes" trae solo los ids; el repositorio los cambia por los ingredientes completos
+// faltantes trae solo ids
 data class RecetaRecomendadaResponse(val receta: Receta, val porcentaje: Int, val faltantes: List<Int>)
 
 data class ConteoResponse(val valor: String, val total: Int)
@@ -28,7 +25,7 @@ data class MetricasResponse(
     val recetas: List<ConteoResponse>
 )
 
-// ---------- pedido-service ----------
+// pedido-service
 data class ItemRequest(val productoId: Int, val cantidad: Int)
 
 data class PedidoRequest(val items: List<ItemRequest>, val retiroEnTienda: Boolean, val direccion: String)
@@ -48,5 +45,4 @@ data class PedidoResponse(
     val items: List<PedidoItemResponse>
 )
 
-// Cuerpo de los errores del backend: {"mensaje": "Credenciales inválidas"}
 data class ErrorResponse(val mensaje: String?)

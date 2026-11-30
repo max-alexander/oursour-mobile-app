@@ -13,7 +13,7 @@ interface CarritoDao {
     @Query("SELECT * FROM carrito ORDER BY nombre")
     fun obtenerTodos(): Flow<List<CarritoItemEntity>>
 
-    // Suma de unidades, usada para el contador del icono del carro
+    // para el numerito del ícono del carro
     @Query("SELECT COALESCE(SUM(cantidad), 0) FROM carrito")
     fun contarUnidades(): Flow<Int>
 

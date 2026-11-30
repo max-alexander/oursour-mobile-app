@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// Filas de la tabla pedido_items que pertenecen a un pedido
 @Embeddable
 @Data
 @NoArgsConstructor

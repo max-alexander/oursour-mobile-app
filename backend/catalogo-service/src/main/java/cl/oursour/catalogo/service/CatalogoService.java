@@ -20,8 +20,6 @@ public class CatalogoService {
 	private final IngredienteRepository ingredienteRepository;
 	private final ProductoRepository productoRepository;
 
-	// ---------- Ingredientes ----------
-
 	public List<Ingrediente> listarIngredientes() {
 		return ingredienteRepository.findAllByOrderByCategoriaAscNombreAsc();
 	}
@@ -32,7 +30,7 @@ public class CatalogoService {
 	}
 
 	public Ingrediente crearIngrediente(Ingrediente ingrediente) {
-		ingrediente.setId(null); // el id lo genera la base de datos
+		ingrediente.setId(null); // el id lo pone la BD
 		return ingredienteRepository.save(ingrediente);
 	}
 
@@ -51,8 +49,6 @@ public class CatalogoService {
 		ingredienteRepository.deleteById(id);
 	}
 
-	// ---------- Productos ----------
-
 	public List<Producto> listarProductos() {
 		return productoRepository.findAll();
 	}
@@ -63,7 +59,7 @@ public class CatalogoService {
 	}
 
 	public Producto crearProducto(Producto producto) {
-		buscarIngrediente(producto.getIngredienteId()); // valida que el ingrediente exista
+		buscarIngrediente(producto.getIngredienteId());
 		producto.setId(null);
 		return productoRepository.save(producto);
 	}
@@ -84,7 +80,6 @@ public class CatalogoService {
 		productoRepository.deleteById(id);
 	}
 
-	// Lo llama pedido-service al confirmar un pedido
 	@Transactional
 	public Producto descontarStock(Long id, int cantidad) {
 		Producto producto = buscarProducto(id);

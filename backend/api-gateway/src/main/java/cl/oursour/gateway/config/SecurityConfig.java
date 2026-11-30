@@ -14,8 +14,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import cl.oursour.gateway.security.JwtFiltro;
 
-// El gateway es la única puerta de entrada: aquí se decide quién puede llamar a cada endpoint.
-// Las reglas se revisan de arriba hacia abajo y gana la primera que coincide.
+// aquí se define quién puede llamar a cada endpoint (gana la primera regla que calce)
 @Configuration
 public class SecurityConfig {
 
@@ -27,24 +26,20 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-						// Página de error interna (si no, un 403 se transforma en 401)
+						// sin esto un 403 termina saliendo como 401
 						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-						// Públicos: crear cuenta, iniciar sesión y estado del gateway
 						.requestMatchers("/api/auth/**", "/actuator/health").permitAll()
-						// Solo pedido-service descuenta stock (llamándolo directo, no por el gateway)
+						// el stock lo descuenta solo pedido-service, directo y no por el gateway
 						.requestMatchers("/api/catalogo/productos/*/descontar-stock").denyAll()
-						// Solo administrador
 						.requestMatchers(HttpMethod.GET, "/api/recetas/metricas").hasRole(ADMIN)
 						.requestMatchers(HttpMethod.GET, "/api/pedidos").hasRole(ADMIN)
 						.requestMatchers(HttpMethod.PUT, "/api/pedidos/*/estado").hasRole(ADMIN)
-						// Explorar catálogo y recetas: también los invitados (sin token)
+						// catálogo y recetas se pueden ver sin login (invitado)
 						.requestMatchers(HttpMethod.GET, "/api/catalogo/**", "/api/recetas/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/recetas/recomendar").permitAll()
-						// Crear, editar y eliminar del catálogo y recetas: solo administrador
 						.requestMatchers("/api/catalogo/**", "/api/recetas/**").hasRole(ADMIN)
-						// Pedidos: cualquier usuario con sesión iniciada
 						.anyRequest().authenticated())
-				// Sin token (o token inválido) en una ruta protegida -> 401 en vez de un formulario de login
+				// sin token -> 401 en vez del form de login
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.addFilterBefore(jwtFiltro, UsernamePasswordAuthenticationFilter.class)
 				.build();
